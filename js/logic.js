@@ -124,3 +124,22 @@ export const toR=x=>({n:x.name,t:SLN[x.meal]?x.meal:'l',k:Math.round(x.kcal)||''
  d:String(x.diet||'').replace(/[^vgfd]/g,''),
  ing:(x.ingredients||[]).map(a=>{const q=parseFloat(a[1]),v=Math.max(1,+x.servings||1);return[a[0],isFinite(q)?Math.round(q/v*100)/100:1,a[2]||'',a[3]||'Other']}),
  st:x.steps||[]});
+
+// ---- weeks
+// State fields that belong to one week. "This week" lives on S itself; a planned next week lives in S.nx.
+export const WEEK_KEYS=['phase','types','durs','str','plan','checked'];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+export const mondayOf=(d=new Date())=>iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7));
+export const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);return iso(new Date(y,m-1,d+n))};
+// When a new week has started: a planned next week becomes this week; with none, this week's plan carries on
+// (sessions and meals as they were) with the grocery ticks cleared. Returns true if S changed.
+export function rollWeek(S,today=new Date()){
+ const now=mondayOf(today);
+ if(!S.wk){S.wk=now;return true}
+ if(S.wk>=now)return false;
+ const nx=S.nx;
+ if(nx)WEEK_KEYS.forEach(k=>{if(nx[k]!==undefined)S[k]=nx[k]});else S.checked={};
+ S.nx=null;S.wk=now;
+ return true;
+}

@@ -1,6 +1,6 @@
 // UI: renders every tab from state S and handles events by delegation (data-* attributes).
 import {DAYS,SLOTS,SLN,DT,PH,DL,STR,fl} from './data.js';
-import {isStr,protPerKg,bmr,runMin,target,fuelCalc,servingsFor,dayTotals,genPlan,groceryTotals,fmtQty,parseIng,toR} from './logic.js';
+import {isStr,protPerKg,bmr,runMin,target,fuelCalc,servingsFor,dayTotals,genPlan,groceryTotals,fmtQty,parseIng,toR,WEEK_KEYS,mondayOf,addDays,rollWeek} from './logic.js';
 import {S,sv,all,rec,ok,avail,SHARED} from './state.js';
 import * as ai from './ai.js';
 import {isPdf,loadPdfJs,renderPages,pageText} from './pdf.js';
@@ -12,6 +12,24 @@ import {ocrScreenshots} from './ocr.js';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const tgt=i=>target(S,i);
+// ---- weeks: the Week plan and Grocery list show this week or next week. W reads and writes the shown week's
+// fields (WEEK_KEYS) and passes everything else through to S. Today and Profile always use this week (S).
+let view='this';
+const W=new Proxy(S,{get:(o,k)=>view==='next'&&S.nx&&WEEK_KEYS.includes(k)?S.nx[k]:o[k],set:(o,k,v)=>{(view==='next'&&S.nx&&WEEK_KEYS.includes(k)?S.nx:o)[k]=v;return true}});
+const tgtW=i=>target(W,i);
+// First visit to next week: same training days as this week, fresh meals.
+function ensureNext(){
+ if(S.nx)return;
+ S.nx={phase:S.phase,types:[...S.types],durs:[...(S.durs||[])],str:[...(S.str||[])],plan:[],checked:{}};
+ S.nx.plan=genPlan({...S,...S.nx},avail());
+}
+const wkStart=()=>addDays(S.wk||mondayOf(),view==='next'?7:0);
+const dDate=(i,o)=>{const[y,m,d]=addDays(wkStart(),i).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',o||{day:'numeric',month:'short'})};
+const wkRange=()=>`${dDate(0)} – ${dDate(6)}`;
+function wkBar(){
+ const lab=(v,l)=>{const was=view;view=v;const r=wkRange();view=was;return`<button class="chip" data-wv="${v}" aria-pressed="${view===v}">${l} · ${r}</button>`};
+ return lab('this','This week')+lab('next','Next week');
+}
 // Copy text. navigator.clipboard only exists on secure pages (https or localhost), so fall back to a hidden textarea.
 async function copyText(text){
  if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true}catch(e){}}
@@ -25,19 +43,22 @@ const macT=r=>r.k>0?`${r.k} kcal · ${r.c}C / ${r.p}P / ${r.f}F g per serving`:'
 const mbar=r=>{const t=r.c*4+r.p*4+r.f*9;return t>0?`<div class="bar" style="margin-top:4px"><i style="width:${r.c*4/t*100}%;background:var(--c)"></i><i style="width:${r.p*4/t*100}%;background:var(--p)"></i><i style="width:${r.f*9/t*100}%;background:var(--f)"></i></div>`:''};
 
 // ---- generate
-function gen(){S.plan=genPlan(S,avail());sv();draw()}
+function gen(){W.plan=genPlan(W,avail());sv();draw()}
+// Diet filters apply to both weeks.
+function genBoth(){S.plan=genPlan(S,avail());if(S.nx)S.nx.plan=genPlan({...S,...S.nx},avail());sv();draw()}
 
 // ---- week plan
 function draw(){
- $('#phase').innerHTML=Object.entries(PH).map(([k,v])=>`<option value="${k}"${k===S.phase?' selected':''}>${v[0]}</option>`).join('');
- drawProfile();$('#phnote').textContent=PH[S.phase][5];
+ $('#phase').innerHTML=Object.entries(PH).map(([k,v])=>`<option value="${k}"${k===W.phase?' selected':''}>${v[0]}</option>`).join('');
+ $('#wkv').innerHTML=wkBar();
+ drawProfile();$('#phnote').textContent=PH[W.phase][5];
  $('#dfl').innerHTML=Object.entries(DL).map(([k,l])=>`<button class="chip" data-d="${k}" aria-pressed="${S.diet.includes(k)}">${l}</button>`).join('');
  $('#days').innerHTML=DAYS.map((d,i)=>{
-  const t=tgt(i),a=dayTotals(S.plan[i],rec),tot=a.c*4+a.p*4+a.f*9||1;
-  return`<div class="day"><div class="dh"><b>${d.slice(0,3)}</b>
-   <select data-dt="${i}" aria-label="${d} session">${Object.entries(DT).map(([k,v])=>`<option value="${k}"${S.types[i]===k?' selected':''}>${v[0]}</option>`).join('')}</select>
-   <label class="tg" style="flex-direction:row;align-items:center;gap:4px">Run <input type="number" data-du="${i}" value="${S.durs[i]||''}" placeholder="${runMin({...S,durs:[]},i)}" style="width:58px;padding:4px" aria-label="${d} run minutes"> min</label><label class="tg" style="flex-direction:row;align-items:center;gap:4px"><input type="checkbox" data-str="${i}"${isStr(S,i)?' checked':''} style="width:18px;height:18px;accent-color:var(--p)" aria-label="${d} strength session"> Strength</label><span class="tg">Target ${Math.round(t.k)} kcal<br>${Math.round(t.c)}C / ${Math.round(t.p)}P / ${Math.round(t.f)}F g</span></div>
-   <div><div class="slots">${SLOTS.map(([k,l])=>{const e=S.plan[i][k]||{};return`<div class="slot"><span>${l}</span>
+  const t=tgtW(i),a=dayTotals(W.plan[i],rec),tot=a.c*4+a.p*4+a.f*9||1;
+  return`<div class="day"><div class="dh"><b>${d.slice(0,3)} <small style="font-weight:400;color:var(--mut)">${dDate(i)}</small></b>
+   <select data-dt="${i}" aria-label="${d} session">${Object.entries(DT).map(([k,v])=>`<option value="${k}"${W.types[i]===k?' selected':''}>${v[0]}</option>`).join('')}</select>
+   <label class="tg" style="flex-direction:row;align-items:center;gap:4px">Run <input type="number" data-du="${i}" value="${W.durs[i]||''}" placeholder="${runMin({...W,durs:[]},i)}" style="width:58px;padding:4px" aria-label="${d} run minutes"> min</label><label class="tg" style="flex-direction:row;align-items:center;gap:4px"><input type="checkbox" data-str="${i}"${isStr(W,i)?' checked':''} style="width:18px;height:18px;accent-color:var(--p)" aria-label="${d} strength session"> Strength</label><span class="tg">Target ${Math.round(t.k)} kcal<br>${Math.round(t.c)}C / ${Math.round(t.p)}P / ${Math.round(t.f)}F g</span></div>
+   <div><div class="slots">${SLOTS.map(([k,l])=>{const e=W.plan[i][k]||{};return`<div class="slot"><span>${l}</span>
      <select data-sl="${i}|${k}" aria-label="${d} ${l}"><option value="">– empty –</option>${all().filter(r=>r.t.includes(k)&&(r.id===e.id||ok(r))).map(r=>`<option value="${r.id}"${e.id===r.id?' selected':''}>${esc(r.n)}</option>`).join('')}</select>
      ${e.id?`<div style="display:flex;gap:6px;align-items:center;font-size:12px"><button class="btn g s" data-sv="${i}|${k}|-.5" aria-label="Fewer servings">−</button>${e.sv}× <button class="btn g s" data-sv="${i}|${k}|.5" aria-label="More servings">+</button><a data-open="${e.id}">Method</a></div>`:''}</div>`}).join('')}</div>
    <div style="margin-top:8px"><div class="bar"><i style="width:${a.c*4/tot*100}%;background:var(--c)"></i><i style="width:${a.p*4/tot*100}%;background:var(--p)"></i><i style="width:${a.f*9/tot*100}%;background:var(--f)"></i></div>
@@ -56,19 +77,19 @@ function drawFixed(){
 // Apply a fixed-meal change to the days it covers, leaving the rest of the plan alone.
 function setFixed(k,part,id){
  S.fix=S.fix||{};S.fix[k]={...(S.fix[k]||{}),[part]:id};
- const fresh=genPlan(S,avail());
- DAYS.forEach((_,i)=>{if((i<5)===(part==='wd')){if(fresh[i][k])S.plan[i][k]=fresh[i][k];else delete S.plan[i][k]}});
+ const fresh=genPlan(W,avail());
+ DAYS.forEach((_,i)=>{if((i<5)===(part==='wd')){if(fresh[i][k])W.plan[i][k]=fresh[i][k];else delete W.plan[i][k]}});
  sv();draw();
 }
 
 // ---- grocery
 let groceryText='';
 function drawShop(){
- const items=Object.entries(groceryTotals(S.plan,rec));
- if(!items.length){$('#shop').innerHTML='<div class="card"><h2>No groceries yet</h2><p>Generate a week or choose meals in the Week plan tab and the list builds itself.</p></div>';groceryText='';return}
+ const items=Object.entries(groceryTotals(W.plan,rec));
+ if(!items.length){$('#shop').innerHTML=`<div class="tab" style="margin-bottom:10px">${wkBar()}</div>`+'<div class="card"><h2>No groceries yet</h2><p>Generate a week or choose meals in the Week plan tab and the list builds itself.</p></div>';groceryText='';return}
  const by={};items.forEach(([key,v])=>(by[v.a]=by[v.a]||[]).push([key,v]));
- $('#shop').innerHTML=`<div class="row" style="justify-content:space-between"><h2>This week’s groceries</h2><div><button class="btn g s" id="cpy">Copy list</button> <button class="btn g s" id="rst">Uncheck all</button></div></div>`+
- Object.keys(by).sort().map(a=>`<div class="aisle card"><h3>${esc(a)}</h3>${by[a].sort((x,y)=>x[1].n.localeCompare(y[1].n)).map(([key,v])=>`<label class="gi${S.checked[key]?' d':''}" style="flex-direction:row;color:var(--ink);font-size:15px"><input type="checkbox" data-ck="${esc(key)}"${S.checked[key]?' checked':''}><span>${esc(v.n)}</span><em>${fmtQty(v.q,v.u)}</em></label>`).join('')}</div>`).join('');
+ $('#shop').innerHTML=`<div class="tab" style="margin-bottom:10px">${wkBar()}</div><div class="row" style="justify-content:space-between"><h2>${view==='next'?'Next':'This'} week’s groceries <small style="font-weight:400;color:var(--mut)">${wkRange()}</small></h2><div><button class="btn g s" id="cpy">Copy list</button> <button class="btn g s" id="rst">Uncheck all</button></div></div>`+
+ Object.keys(by).sort().map(a=>`<div class="aisle card"><h3>${esc(a)}</h3>${by[a].sort((x,y)=>x[1].n.localeCompare(y[1].n)).map(([key,v])=>`<label class="gi${W.checked[key]?' d':''}" style="flex-direction:row;color:var(--ink);font-size:15px"><input type="checkbox" data-ck="${esc(key)}"${W.checked[key]?' checked':''}><span>${esc(v.n)}</span><em>${fmtQty(v.q,v.u)}</em></label>`).join('')}</div>`).join('');
  groceryText=Object.keys(by).sort().map(a=>a+'\n'+by[a].map(([,v])=>'- '+v.n+': '+fmtQty(v.q,v.u)).join('\n')).join('\n\n');
 }
 
@@ -144,7 +165,7 @@ function saveCustom(){
 }
 function delRec(id){
  S.custom=S.custom.filter(r=>r.id!==id);S.saved=S.saved.filter(x=>x!==id);
- S.plan.forEach(d=>Object.keys(d).forEach(k=>{if(d[k]&&d[k].id===id)delete d[k]}));
+ [S.plan,S.nx&&S.nx.plan].forEach(p=>(p||[]).forEach(d=>Object.keys(d).forEach(k=>{if(d[k]&&d[k].id===id)delete d[k]})));
  sv();$('#dlg').close();draw();
 }
 
@@ -284,7 +305,7 @@ async function readWeek(){
   let r=parseRunna(imgs);
   if(!r.learned&&S.pace)r=parseRunna(imgs,{pace:S.pace}); // no completed run to learn from: use the pace saved last time
   if(!r.weeks.length){btn.disabled=false;st.textContent='No days of the week were found. Use the Calendar view in Runna, with the day names (MON, TUE…) visible, or set the days by hand on the Week plan.';return}
-  runna={...r,wi:pickWeek(r.weeks)};
+  runna={...r,wi:pickWeek(r.weeks,view==='next'?new Date(Date.now()+7*864e5):undefined)};
   weekReview();
  }catch(e){
   btn.disabled=false;
@@ -299,9 +320,9 @@ function withCarbLoad(days){
 }
 function weekReview(){
  const w=runna.weeks[runna.wi],days=withCarbLoad(w.days);
- $('#dlg').innerHTML=`<h2>Your Runna week</h2><p class="note">Check each day and fix anything that looks wrong, then apply it to your plan. Days with a strength session are ticked as strength days (more protein, recovery meals); mobility counts as rest. Times marked “est.” come from the distance at your pace. Before a race of 75 minutes or more, the two days before are set to Carb load.</p>
+ $('#dlg').innerHTML=`<h2>Your Runna week</h2><p class="note">Check each day and fix anything that looks wrong, then apply it to your plan for <b>${view==='next'?'next':'this'} week (${wkRange()})</b>. Days with a strength session are ticked as strength days (more protein, recovery meals); mobility counts as rest. Times marked “est.” come from the distance at your pace. Before a race of 75 minutes or more, the two days before are set to Carb load.</p>
  ${runna.weeks.length>1?`<label>Week<select id="wwk">${runna.weeks.map((x,i)=>`<option value="${i}"${i===runna.wi?' selected':''}>${esc(x.label)}</option>`).join('')}</select></label>`:`<p><b>${esc(w.label)}</b></p>`}
- <div class="row"><label>Training phase<select id="wph">${Object.entries(PH).map(([k,v])=>`<option value="${k}"${S.phase===k?' selected':''}>${v[0]}</option>`).join('')}</select></label>
+ <div class="row"><label>Training phase<select id="wph">${Object.entries(PH).map(([k,v])=>`<option value="${k}"${W.phase===k?' selected':''}>${v[0]}</option>`).join('')}</select></label>
  <label>Your easy pace (min/km)<input type="number" id="wpace" step="0.1" min="3" max="12" value="${runna.pace}" style="width:90px"></label></div>
  <p class="note" style="margin-top:2px">${runna.learned?`Pace taken from a completed run in your screenshots.`:`No completed run with a time was found, so this is ${S.pace?'the pace you used last time':'a starting estimate'}. Change it to match your easy runs.`}</p>
  ${days.map((d,i)=>`<div class="gi" style="flex-wrap:wrap"><b style="width:44px">${DAYS[i].slice(0,3)}</b><select data-wt="${i}">${Object.entries(DT).map(([k,v])=>`<option value="${k}"${d.type===k?' selected':''}>${v[0]}</option>`).join('')}</select><input type="number" data-wm="${i}" value="${d.min||''}" placeholder="min" style="width:70px;height:auto" aria-label="${DAYS[i]} run minutes"${d.est?' data-est="1"':''}><label class="tg" style="flex-direction:row;align-items:center;gap:4px"><input type="checkbox" data-ws="${i}"${d.str?' checked':''} style="width:18px;height:18px;accent-color:var(--p)"> Strength</label><span class="tg">${d.est?'est. · ':''}${esc(d.note)}</span></div>`).join('')}
@@ -314,18 +335,18 @@ function repace(){
  document.querySelectorAll('[data-wm][data-est]').forEach(el=>{const d=days[+el.dataset.wm];el.value=estMinutes(d,pace)||''});
 }
 function applyWeek(regen){
- S.phase=$('#wph').value;
- S.types=DAYS.map((_,i)=>document.querySelector(`[data-wt="${i}"]`).value);
- S.durs=DAYS.map((_,i)=>+document.querySelector(`[data-wm="${i}"]`).value||0);
- S.str=DAYS.map((_,i)=>document.querySelector(`[data-ws="${i}"]`).checked);
+ W.phase=$('#wph').value;
+ W.types=DAYS.map((_,i)=>document.querySelector(`[data-wt="${i}"]`).value);
+ W.durs=DAYS.map((_,i)=>+document.querySelector(`[data-wm="${i}"]`).value||0);
+ W.str=DAYS.map((_,i)=>document.querySelector(`[data-ws="${i}"]`).checked);
  const pace=+$('#wpace').value;if(pace>0)S.pace=pace;
- const ri=S.types.indexOf('race');if(ri>=0&&S.durs[ri])S.dur=S.durs[ri];
+ const ri=W.types.indexOf('race');if(ri>=0&&W.durs[ri])S.dur=W.durs[ri];
  sv();$('#dlg').close();regen?gen():draw();
 }
 
 // ---- backup and restore
 function backupForm(){
- const data=JSON.stringify({v:2,custom:S.custom,saved:S.saved,types:S.types,durs:S.durs,str:S.str,fix:S.fix,phase:S.phase,wt:S.wt,sex:S.sex,age:S.age,ht:S.ht,goal:S.goal,act:S.act,pset:S.pset,dur:S.dur,diet:S.diet,plan:S.plan});
+ const data=JSON.stringify({v:2,custom:S.custom,saved:S.saved,types:S.types,durs:S.durs,str:S.str,fix:S.fix,phase:S.phase,wt:S.wt,sex:S.sex,age:S.age,ht:S.ht,goal:S.goal,act:S.act,pset:S.pset,dur:S.dur,diet:S.diet,plan:S.plan,checked:S.checked,wk:S.wk,nx:S.nx});
  $('#dlg').innerHTML=`<h2>Backup and restore</h2><p class="note"><b>Back up:</b> copy the text below and keep it somewhere you can reach from your other device, such as a note, an email to yourself or a message.</p><textarea id="bkt" readonly style="min-height:90px">${esc(data)}</textarea><div class="row" style="margin-top:6px"><button class="btn" id="bkc">Copy backup</button></div><p class="note" style="margin-top:14px"><b>Restore:</b> paste a backup here. Its recipes are added to the ones already on this device. Your plan, profile and settings are replaced by the backup's.</p><textarea id="bki" placeholder="Paste backup text"></textarea><p class="note" id="bkm"></p><div class="row"><button class="btn" id="bkr">Restore</button><button class="btn g" data-close>Close</button></div>`;
  $('#dlg').showModal();
 }
@@ -352,6 +373,10 @@ function restoreBk(){
   if(d.pset)S.pset=1;
   if(+d.dur)S.dur=+d.dur;
   if(Array.isArray(d.diet))S.diet=d.diet;
+  if(d.checked&&typeof d.checked==='object')S.checked=d.checked;
+  if(typeof d.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.wk))S.wk=d.wk;
+  const nx=d.nx;S.nx=nx&&Array.isArray(nx.plan)&&nx.plan.length===7&&Array.isArray(nx.types)&&nx.types.length===7?{phase:PH[nx.phase]?nx.phase:S.phase,types:nx.types,durs:Array.isArray(nx.durs)?nx.durs:[],str:Array.isArray(nx.str)?nx.str.map(Boolean):[],plan:nx.plan,checked:nx.checked&&typeof nx.checked==='object'?nx.checked:{}}:null;
+  rollWeek(S);if(!S.nx)view='this';
   calcMissing();sv();draw();m.textContent='Restored. '+n+' new recipes added.';
  }catch(e){m.textContent='That does not look like a backup. Paste the whole text you copied.'}
 }
@@ -362,17 +387,18 @@ document.addEventListener('click',e=>{
  const t=e.target;
  const tab=t.closest('[data-t]');if(tab){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b===tab));TABS.forEach(x=>$('#'+x).classList.toggle('hidden',x!==tab.dataset.t));return}
  const st=t.closest('[data-star]');if(st){e.stopPropagation();const id=st.dataset.star;S.saved=S.saved.includes(id)?S.saved.filter(x=>x!==id):S.saved.concat(id);sv();drawLib();if($('#dlg').open)openRecipe(id);return}
- const svb=t.closest('[data-sv]');if(svb){const[i,k,d]=svb.dataset.sv.split('|');const e2=S.plan[i][k];e2.sv=Math.min(8,Math.max(.5,e2.sv+ +d));sv();draw();return}
+ const svb=t.closest('[data-sv]');if(svb){const[i,k,d]=svb.dataset.sv.split('|');const e2=W.plan[i][k];e2.sv=Math.min(8,Math.max(.5,e2.sv+ +d));sv();draw();return}
  const o=t.closest('[data-open]');if(o){openRecipe(o.dataset.open);return}
  const f=t.closest('[data-f]');if(f){S.fil=f.dataset.f;sv();drawLib();return}
- const dd=t.closest('[data-d]');if(dd){const k=dd.dataset.d;S.diet=S.diet.includes(k)?S.diet.filter(x=>x!==k):S.diet.concat(k);if(k==='g'&&S.diet.includes('g')&&!S.diet.includes('v'))S.diet.push('v');sv();gen();return}
+ const dd=t.closest('[data-d]');if(dd){const k=dd.dataset.d;S.diet=S.diet.includes(k)?S.diet.filter(x=>x!==k):S.diet.concat(k);if(k==='g'&&S.diet.includes('g')&&!S.diet.includes('v'))S.diet.push('v');sv();genBoth();return}
+ {const b=t.closest('[data-wv]');if(b){view=b.dataset.wv;if(view==='next'){ensureNext();sv()}draw();return}}
  if(t.closest('[data-close]'))$('#dlg').close();
  {const b=t.closest('[data-rv]');if(b){e.preventDefault();addForm(imported[+b.dataset.rv]);return}}
  {const b=t.closest('[data-edit]');if(b){addForm(rec(b.dataset.edit));return}}
  {const b=t.closest('[data-del]');if(b){if(b.dataset.armed)delRec(b.dataset.del);else{b.dataset.armed=1;b.textContent='Tap again to delete'}return}}
  switch(t.id){
   case'gen':gen();break;
-  case'clr':S.plan=DAYS.map(()=>({}));sv();draw();break;
+  case'clr':W.plan=DAYS.map(()=>({}));sv();draw();break;
   case'addr':addForm();break;
   case'photo':photoForm();break;
   case'pread':readPhoto();break;
@@ -386,14 +412,14 @@ document.addEventListener('click',e=>{
   case'cnauto':nutManual=false;updateNut();break;
   case'csave':saveCustom();break;
   case'pstop':stopFlag=true;break;
-  case'rst':S.checked={};sv();drawShop();break;
+  case'rst':W.checked={};sv();drawShop();break;
   case'bkc':copyText($('#bkt').value).then(ok=>{$('#bkc').textContent=ok?'Copied':'Select the text and copy it'});break;
   case'cpy':copyText(groceryText).then(ok=>{t.textContent=ok?'Copied':'Copy failed'});break;
  }
 });
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.id==='phase'){S.phase=t.value;S.types=[...PH[t.value][4]];S.durs=[];sv();gen();return}
+ if(t.id==='phase'){W.phase=t.value;W.types=[...PH[t.value][4]];W.durs=[];sv();gen();return}
  if(t.id==='wf'){$('#wread').disabled=!t.files.length;return}
  if(t.id==='wwk'){runna.wi=+t.value;weekReview();return}
  if(t.id==='wpace'){repace();return}
@@ -401,12 +427,12 @@ document.addEventListener('change',e=>{
  if(t.id==='tdi'){tdi=+t.value;drawToday();return}
  if(t.id==='dur'){S.dur=Math.max(10,+t.value||90);sv();drawFuel();drawToday();return}
  if(t.dataset.pf){S[t.dataset.pf]=t.dataset.num?(+t.value||0):t.value;S.pset=1;sv();draw();return}
- if(t.dataset.du!==undefined){S.durs[+t.dataset.du]=+t.value||0;sv();draw();return}
+ if(t.dataset.du!==undefined){W.durs[+t.dataset.du]=+t.value||0;sv();draw();return}
  if(t.dataset.fx!==undefined){const[k,part]=t.dataset.fx.split('|');setFixed(k,part,t.value);return}
- if(t.dataset.str!==undefined){const i=+t.dataset.str;S.str=DAYS.map((_,j)=>j===i?t.checked:isStr(S,j));S.plan[i]=genPlan(S,avail())[i];sv();draw();return}
- if(t.dataset.dt!==undefined){S.types[+t.dataset.dt]=t.value;sv();draw();return}
- if(t.dataset.sl){const[i,k]=t.dataset.sl.split('|');if(t.value){const r=rec(t.value),fr=SLOTS.find(s=>s[0]===k)[2];S.plan[i][k]={id:t.value,sv:k==='f'||!(r.k>0)?1:servingsFor(tgt(+i).k*fr,r.k)}}else delete S.plan[i][k];sv();draw();return}
- if(t.dataset.ck!==undefined){S.checked[t.dataset.ck]=t.checked;sv();drawShop()}
+ if(t.dataset.str!==undefined){const i=+t.dataset.str;W.str=DAYS.map((_,j)=>j===i?t.checked:isStr(W,j));W.plan[i]=genPlan(W,avail())[i];sv();draw();return}
+ if(t.dataset.dt!==undefined){W.types[+t.dataset.dt]=t.value;sv();draw();return}
+ if(t.dataset.sl){const[i,k]=t.dataset.sl.split('|');if(t.value){const r=rec(t.value),fr=SLOTS.find(s=>s[0]===k)[2];W.plan[i][k]={id:t.value,sv:k==='f'||!(r.k>0)?1:servingsFor(tgtW(+i).k*fr,r.k)}}else delete W.plan[i][k];sv();draw();return}
+ if(t.dataset.ck!==undefined){W.checked[t.dataset.ck]=t.checked;sv();drawShop()}
 });
 // Dialogs with fields to fill in (recipe form, Runna review, restore) close only with their own buttons, so a stray tap outside or the back gesture does not lose what was typed.
 const hasForm=()=>!!$('#dlg').querySelector('textarea:not([readonly]),input[type=text],input[type=number],select');
@@ -417,6 +443,8 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='ci')updateNut(
 // ---- start
 $('#syn').textContent='Saved on this device. Use Backup / restore to move your data.';
 calcMissing();
+if(rollWeek(S))sv();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&rollWeek(S)){view='this';tdi=(new Date().getDay()+6)%7;sv();draw()}});
 // Shared recipes: optional file next to index.html. Any that are already on this device as the user's own are skipped.
 async function loadShared(){
  try{
