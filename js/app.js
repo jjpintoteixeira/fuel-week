@@ -120,15 +120,16 @@ function drawShop(){
 let stopFlag=false;
 function card(r){const saved=S.saved.includes(r.id);return`<div class="card rc" data-open="${r.id}"><div style="display:flex;justify-content:space-between;align-items:start"><span class="mac">${mt(r)}${r.id.startsWith('c')?' · yours':r.id.startsWith('s')?' · shared':''}${r.se?' · '+SEA[r.se]:''}${fl(r)?' · '+[...fl(r)].map(x=>DL[x]).join(', '):''}</span><button class="star" data-star="${r.id}" aria-label="${saved?'Remove from':'Save to'} library" aria-pressed="${saved}">${saved?'★':'☆'}</button></div><h3>${esc(r.n)}</h3><span class="mac">${macT(r)}</span>${mbar(r)}</div>`}
 function drawLib(){
- const f=[['all','All'],['saved','Saved'],...(SHARED.length?[['shared',`Shared (${SHARED.length})`]]:[]),['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks'],['f','Run fuel'],['ss','Summer'],['sw','Winter']];
+ const f=[['all','All'],['saved','Saved'],['mine',`Yours (${S.custom.length})`],...(SHARED.length?[['shared',`Shared (${SHARED.length})`]]:[]),['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks'],['f','Run fuel'],['ss','Summer'],['sw','Winter']];
  if(S.fil==='shared'&&!SHARED.length)S.fil='all';
  $('#lf').innerHTML=f.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${S.fil===k}">${l}</button>`).join('');
  const no=S.custom.filter(r=>!(r.k>0)),names=[...new Set(no.flatMap(r=>r.miss||[]))];
- $('#cst').innerHTML=no.length?`${no.length} of your recipes ${no.length>1?'have':'has'} no nutrition yet.${names.length?` Not in the nutrition table: <b>${names.map(esc).join(', ')}</b>.`:''} Edit a recipe to type its nutrition yourself${names.length?', or ask Claude to add '+(names.length>1?'these foods':'this food')+' to the table':''}.`:'';
- let list=all().filter(ok);if(S.fil==='saved')list=list.filter(r=>S.saved.includes(r.id));else if(S.fil==='shared')list=list.filter(r=>SHARED.includes(r));else if(S.fil==='ss'||S.fil==='sw')list=list.filter(r=>r.se===S.fil[1]);else if(S.fil!=='all')list=list.filter(r=>r.t.includes(S.fil));
+ const hid=S.custom.filter(r=>!ok(r)).length;
+ $('#cst').innerHTML=(hid?`${hid} of your recipes ${hid>1?'are':'is'} hidden by your dietary needs (${S.diet.map(x=>DL[x]).join(', ')}). <a data-goto="prof">Change in Settings</a>. `:'')+(no.length?`${no.length} of your recipes ${no.length>1?'have':'has'} no nutrition yet.${names.length?` Not in the nutrition table: <b>${names.map(esc).join(', ')}</b>.`:''} Edit a recipe to type its nutrition yourself${names.length?', or ask Claude to add '+(names.length>1?'these foods':'this food')+' to the table':''}.`:'');
+ let list=all().filter(ok);if(S.fil==='saved')list=list.filter(r=>S.saved.includes(r.id));else if(S.fil==='shared')list=list.filter(r=>SHARED.includes(r));else if(S.fil==='mine')list=list.filter(r=>S.custom.includes(r));else if(S.fil==='ss'||S.fil==='sw')list=list.filter(r=>r.se===S.fil[1]);else if(S.fil!=='all')list=list.filter(r=>r.t.includes(S.fil));
  const q=($('#rq').value||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
  if(q.length)list=list.filter(r=>{const h=(r.n+' '+(r.ing||[]).map(a=>a[0]).join(' ')).toLowerCase();return q.every(w=>h.includes(w))});
- $('#rg').innerHTML=list.length?list.map(card).join(''):`<p class="note">${q.length?'No recipes match your search.':S.fil==='saved'?'Nothing saved yet. Tap the star on any recipe to keep it here.':'No recipes here.'}</p>`;
+ $('#rg').innerHTML=list.length?list.map(card).join(''):`<p class="note">${q.length?'No recipes match your search.':S.fil==='saved'?'Nothing saved yet. Tap the star on any recipe to keep it here.':S.fil==='mine'?(S.custom.length?'Your recipes are all hidden by your dietary needs.':'No recipes of your own on this device. Add one with Add your own recipe. If you added them on another device or link, copy them here with Backup / restore.'):'No recipes here.'}</p>`;
 }
 function openRecipe(id){
  const r=rec(id);if(!r)return;const d=$('#dlg'),saved=S.saved.includes(id);
