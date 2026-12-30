@@ -82,7 +82,9 @@ function drawLib(){
  const no=S.custom.filter(r=>!(r.k>0)),names=[...new Set(no.flatMap(r=>r.miss||[]))];
  $('#cst').innerHTML=no.length?`${no.length} of your recipes ${no.length>1?'have':'has'} no nutrition yet.${names.length?` Not in the nutrition table: <b>${names.map(esc).join(', ')}</b>.`:''} Edit a recipe to type its nutrition yourself${names.length?', or ask Claude to add '+(names.length>1?'these foods':'this food')+' to the table':''}.`:'';
  let list=all().filter(ok);if(S.fil==='saved')list=list.filter(r=>S.saved.includes(r.id));else if(S.fil==='shared')list=list.filter(r=>SHARED.includes(r));else if(S.fil!=='all')list=list.filter(r=>r.t.includes(S.fil));
- $('#rg').innerHTML=list.length?list.map(card).join(''):'<p class="note">Nothing saved yet. Tap the star on any recipe to keep it here.</p>';
+ const q=($('#rq').value||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
+ if(q.length)list=list.filter(r=>{const h=(r.n+' '+(r.ing||[]).map(a=>a[0]).join(' ')).toLowerCase();return q.every(w=>h.includes(w))});
+ $('#rg').innerHTML=list.length?list.map(card).join(''):`<p class="note">${q.length?'No recipes match your search.':S.fil==='saved'?'Nothing saved yet. Tap the star on any recipe to keep it here.':'No recipes here.'}</p>`;
 }
 function openRecipe(id){
  const r=rec(id);if(!r)return;const d=$('#dlg'),saved=S.saved.includes(id);
@@ -407,7 +409,7 @@ document.addEventListener('change',e=>{
  if(t.dataset.ck!==undefined){S.checked[t.dataset.ck]=t.checked;sv();drawShop()}
 });
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='ci')updateNut();if(t.dataset&&t.dataset.nut!==undefined&&!nutManual){nutManual=true;updateNut()}if(t.dataset&&t.dataset.wm!==undefined)delete t.dataset.est;if(t.id==='wpace')repace()});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='ci')updateNut();if(t.dataset&&t.dataset.nut!==undefined&&!nutManual){nutManual=true;updateNut()}if(t.dataset&&t.dataset.wm!==undefined)delete t.dataset.est;if(t.id==='wpace')repace();if(t.id==='rq')drawLib()});
 
 // ---- start
 $('#syn').textContent='Saved on this device. Use Backup / restore to move your data.';
