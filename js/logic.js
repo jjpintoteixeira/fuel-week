@@ -53,6 +53,9 @@ export function genPlan(S,recipes,rng=Math.random){
   const t=target(S,i),share=t.c*4/t.k,pshare=t.p*4/t.k,pw=isStr(S,i)?1.5:.5,day={};
   SLOTS.forEach(([k,,fr])=>{
    if(k==='f')return; // run fuel is never auto-filled
+   // A fixed meal (same recipe every weekday, or every weekend day) wins when it is still eligible.
+   const fid=fixedId(S,i,k),fx=fid&&recipes.find(r=>r.id===fid&&r.t.includes(k)&&r.k>0);
+   if(fx){used[fx.id]=(used[fx.id]||0)+1;day[k]={id:fx.id,sv:servingsFor(t.k*fr,fx.k)};return}
    const pool=recipes.filter(r=>r.t.includes(k)&&r.k>0).map(r=>({r,s:Math.abs(r.c*4/r.k-share)+pw*Math.max(0,pshare-r.p*4/r.k)+Math.max(0,r.p*4/r.k-pshare*1.4)+(used[r.id]||0)*.08+rng()*.04})).sort((a,b)=>a.s-b.s);
    if(!pool.length)return;
    const r=pool[0].r;used[r.id]=(used[r.id]||0)+1;
@@ -61,6 +64,8 @@ export function genPlan(S,recipes,rng=Math.random){
   return day;
  });
 }
+// Fixed meal for day i (0 Mon .. 6 Sun) and slot k: S.fix[k].wd on Mon-Fri, S.fix[k].we on Sat-Sun.
+export const fixedId=(S,i,k)=>{const x=S.fix&&S.fix[k];return x?(i<5?x.wd:x.we)||'':''};
 export const dietOk=(r,diet)=>diet.every(x=>fl(r).includes(x));
 
 // ---- grocery list

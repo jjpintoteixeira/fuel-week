@@ -42,7 +42,23 @@ function draw(){
      ${e.id?`<div style="display:flex;gap:6px;align-items:center;font-size:12px"><button class="btn g s" data-sv="${i}|${k}|-.5" aria-label="Fewer servings">−</button>${e.sv}× <button class="btn g s" data-sv="${i}|${k}|.5" aria-label="More servings">+</button><a data-open="${e.id}">Method</a></div>`:''}</div>`}).join('')}</div>
    <div style="margin-top:8px"><div class="bar"><i style="width:${a.c*4/tot*100}%;background:var(--c)"></i><i style="width:${a.p*4/tot*100}%;background:var(--p)"></i><i style="width:${a.f*9/tot*100}%;background:var(--f)"></i></div>
    <span class="tg">Planned ${Math.round(a.k)} kcal · ${Math.round(a.c)}C / ${Math.round(a.p)}P / ${Math.round(a.f)}F g</span></div></div></div>`}).join('');
- drawShop();drawLib();drawToday();drawFuel();
+ drawFixed();drawShop();drawLib();drawToday();drawFuel();
+}
+// ---- fixed meals: one recipe per slot for weekdays and one for the weekend
+function drawFixed(){
+ const w=$('#fixw');if(!w)return;
+ const sel=(k,part)=>{const cur=(S.fix&&S.fix[k]&&S.fix[k][part])||'',list=all().filter(r=>r.t.includes(k)&&r.k>0&&(ok(r)||r.id===cur)).sort((a,b)=>a.n.localeCompare(b.n));
+  return`<select data-fx="${k}|${part}" aria-label="${SLN[k]} ${part==='wd'?'weekdays':'weekend'}"><option value="">Auto</option>${list.map(r=>`<option value="${r.id}"${r.id===cur?' selected':''}>${esc(r.n)}</option>`).join('')}</select>`};
+ w.innerHTML=SLOTS.filter(([k])=>k!=='f').map(([k,l])=>`<div class="row" style="margin:6px 0;align-items:end"><b style="width:80px">${l}</b><label>Weekdays${sel(k,'wd')}</label><label>Weekend${sel(k,'we')}</label></div>`).join('');
+ const n=SLOTS.filter(([k])=>S.fix&&S.fix[k]&&(S.fix[k].wd||S.fix[k].we)).map(([,l])=>l);
+ $('#fixs').textContent=n.length?'· '+n.join(', '):'· none';
+}
+// Apply a fixed-meal change to the days it covers, leaving the rest of the plan alone.
+function setFixed(k,part,id){
+ S.fix=S.fix||{};S.fix[k]={...(S.fix[k]||{}),[part]:id};
+ const fresh=genPlan(S,avail());
+ DAYS.forEach((_,i)=>{if((i<5)===(part==='wd')){if(fresh[i][k])S.plan[i][k]=fresh[i][k];else delete S.plan[i][k]}});
+ sv();draw();
 }
 
 // ---- grocery
@@ -306,7 +322,7 @@ function applyWeek(regen){
 
 // ---- backup and restore
 function backupForm(){
- const data=JSON.stringify({v:2,custom:S.custom,saved:S.saved,types:S.types,durs:S.durs,str:S.str,phase:S.phase,wt:S.wt,sex:S.sex,age:S.age,ht:S.ht,goal:S.goal,act:S.act,pset:S.pset,dur:S.dur,diet:S.diet,plan:S.plan});
+ const data=JSON.stringify({v:2,custom:S.custom,saved:S.saved,types:S.types,durs:S.durs,str:S.str,fix:S.fix,phase:S.phase,wt:S.wt,sex:S.sex,age:S.age,ht:S.ht,goal:S.goal,act:S.act,pset:S.pset,dur:S.dur,diet:S.diet,plan:S.plan});
  $('#dlg').innerHTML=`<h2>Backup and restore</h2><p class="note"><b>Back up:</b> copy the text below and keep it somewhere you can reach from your other device, such as a note, an email to yourself or a message.</p><textarea id="bkt" readonly style="min-height:90px">${esc(data)}</textarea><div class="row" style="margin-top:6px"><button class="btn" id="bkc">Copy backup</button></div><p class="note" style="margin-top:14px"><b>Restore:</b> paste a backup here. Its recipes are added to the ones already on this device. Your plan, profile and settings are replaced by the backup's.</p><textarea id="bki" placeholder="Paste backup text"></textarea><p class="note" id="bkm"></p><div class="row"><button class="btn" id="bkr">Restore</button><button class="btn g" data-close>Close</button></div>`;
  $('#dlg').showModal();
 }
@@ -321,6 +337,7 @@ function restoreBk(){
   if(Array.isArray(d.types)&&d.types.length===7)S.types=d.types;
   if(Array.isArray(d.durs))S.durs=d.durs;
   if(Array.isArray(d.str))S.str=d.str.map(Boolean);
+  if(d.fix&&typeof d.fix==='object')S.fix=d.fix;
   if(Array.isArray(d.plan)&&d.plan.length===7)S.plan=d.plan;
   if(PH[d.phase])S.phase=d.phase;
   if(+d.wt)S.wt=+d.wt;
@@ -382,6 +399,7 @@ document.addEventListener('change',e=>{
  if(t.id==='dur'){S.dur=Math.max(10,+t.value||90);sv();drawFuel();drawToday();return}
  if(t.dataset.pf){S[t.dataset.pf]=t.dataset.num?(+t.value||0):t.value;S.pset=1;sv();draw();return}
  if(t.dataset.du!==undefined){S.durs[+t.dataset.du]=+t.value||0;sv();draw();return}
+ if(t.dataset.fx!==undefined){const[k,part]=t.dataset.fx.split('|');setFixed(k,part,t.value);return}
  if(t.dataset.str!==undefined){const i=+t.dataset.str;S.str=DAYS.map((_,j)=>j===i?t.checked:isStr(S,j));S.plan[i]=genPlan(S,avail())[i];sv();draw();return}
  if(t.dataset.dt!==undefined){S.types[+t.dataset.dt]=t.value;sv();draw();return}
  if(t.dataset.sl){const[i,k]=t.dataset.sl.split('|');if(t.value){const r=rec(t.value),fr=SLOTS.find(s=>s[0]===k)[2];S.plan[i][k]={id:t.value,sv:k==='f'||!(r.k>0)?1:servingsFor(tgt(+i).k*fr,r.k)}}else delete S.plan[i][k];sv();draw();return}
