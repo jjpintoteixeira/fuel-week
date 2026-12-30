@@ -1,7 +1,7 @@
 // UI: renders every tab from state S and handles events by delegation (data-* attributes).
 import {DAYS,SLOTS,SLN,DT,PH,DL,STR,fl} from './data.js';
 import {isStr,protPerKg,bmr,runMin,target,fuelCalc,servingsFor,dayTotals,genPlan,groceryTotals,fmtQty,parseIng,toR,WEEK_KEYS,mondayOf,addDays,rollWeek} from './logic.js';
-import {S,sv,all,rec,ok,avail,SHARED} from './state.js';
+import {S,sv,reload,all,rec,ok,avail,SHARED} from './state.js';
 import * as ai from './ai.js';
 import {isPdf,loadPdfJs,renderPages,pageText} from './pdf.js';
 import {IMPORT_PROMPT} from './prompts.js';
@@ -473,7 +473,9 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='ci')updateNut(
 $('#syn').textContent='Saved on this device. Use Backup / restore to move your data.';
 calcMissing();
 if(rollWeek(S))sv();
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&rollWeek(S)){view='this';tdi=(new Date().getDay()+6)%7;sv();draw()}});
+// Back to this window: pick up changes made in another window, and a new week if one has started.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const a=reload(),b=rollWeek(S);if(b){view='this';tdi=(new Date().getDay()+6)%7;sv()}if((a||b)&&!$('#dlg').open)draw()});
+window.addEventListener('storage',e=>{if(e.key==='fuelweek'&&reload()&&!$('#dlg').open)draw()});
 // Shared recipes: optional file next to index.html. Any that are already on this device as the user's own are skipped.
 async function loadShared(){
  try{
