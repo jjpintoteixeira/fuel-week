@@ -38,20 +38,30 @@ async function copyText(text){
  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
  ta.remove();return ok;
 }
+const SEA={'':'Any season',s:'Summer',w:'Winter'};
 const mt=r=>[...r.t].map(x=>SLN[x]||'').join(' / ');
 const macT=r=>r.k>0?`${r.k} kcal · ${r.c}C / ${r.p}P / ${r.f}F g per serving`:'Nutrition not calculated yet';
 const mbar=r=>{const t=r.c*4+r.p*4+r.f*9;return t>0?`<div class="bar" style="margin-top:4px"><i style="width:${r.c*4/t*100}%;background:var(--c)"></i><i style="width:${r.p*4/t*100}%;background:var(--p)"></i><i style="width:${r.f*9/t*100}%;background:var(--f)"></i></div>`:''};
 
 // ---- generate
 function gen(){W.plan=genPlan(W,avail());sv();draw()}
-// Diet filters apply to both weeks.
-function genBoth(){S.plan=genPlan(S,avail());if(S.nx)S.nx.plan=genPlan({...S,...S.nx},avail());sv();draw()}
+// Season and diet settings apply to both weeks. Meals the user picked (m:1) stay if they still fit the diet, and run fuel stays;
+// the planner's own picks are chosen again.
+function genBoth(){
+ const redo=(plan,fresh)=>plan.forEach((day,i)=>SLOTS.forEach(([k])=>{const e=day[k];if(k==='f'||(e&&e.m&&rec(e.id)&&ok(rec(e.id))))return;if(fresh[i][k])day[k]=fresh[i][k];else delete day[k]}));
+ redo(S.plan,genPlan(S,avail()));if(S.nx)redo(S.nx.plan,genPlan({...S,...S.nx},avail()));
+ sv();draw();
+}
 
 // ---- week plan
 function draw(){
  $('#phase').innerHTML=Object.entries(PH).map(([k,v])=>`<option value="${k}"${k===W.phase?' selected':''}>${v[0]}</option>`).join('');
  $('#wkv').innerHTML=wkBar();
  drawProfile();$('#phnote').textContent=PH[W.phase][5];
+ $('#sea').innerHTML=Object.entries(SEA).map(([k,l])=>`<button class="chip" data-se="${k}" aria-pressed="${(S.season||'')===k}">${l}</button>`).join('');
+ $('#seanote').textContent=S.season?`The planner leaves out ${S.season==='s'?'winter':'summer'} recipes (${S.season==='s'?'soups, stews, curries, bakes, porridge':'salads, smoothies, overnight oats, cold bowls'}). All-year recipes are always used, and you can still pick any recipe yourself.`:'Every recipe can be picked, whatever the season. Choose Summer or Winter to keep meals in season.';
+ const pf=[S.season?SEA[S.season]+' recipes':'',...S.diet.map(x=>DL[x])].filter(Boolean);
+ $('#prefs').innerHTML=(pf.length?`<b>${pf.join(' · ')}</b>`:'Any season, no dietary filters')+' · <a data-goto="prof">change in Settings</a>';
  $('#dfl').innerHTML=Object.entries(DL).map(([k,l])=>`<button class="chip" data-d="${k}" aria-pressed="${S.diet.includes(k)}">${l}</button>`).join('');
  $('#days').innerHTML=DAYS.map((d,i)=>{
   const t=tgtW(i),a=dayTotals(W.plan[i],rec),tot=a.c*4+a.p*4+a.f*9||1;
@@ -102,14 +112,14 @@ function drawShop(){
 
 // ---- library
 let stopFlag=false;
-function card(r){const saved=S.saved.includes(r.id);return`<div class="card rc" data-open="${r.id}"><div style="display:flex;justify-content:space-between;align-items:start"><span class="mac">${mt(r)}${r.id.startsWith('c')?' · yours':r.id.startsWith('s')?' · shared':''}${fl(r)?' · '+[...fl(r)].map(x=>DL[x]).join(', '):''}</span><button class="star" data-star="${r.id}" aria-label="${saved?'Remove from':'Save to'} library" aria-pressed="${saved}">${saved?'★':'☆'}</button></div><h3>${esc(r.n)}</h3><span class="mac">${macT(r)}</span>${mbar(r)}</div>`}
+function card(r){const saved=S.saved.includes(r.id);return`<div class="card rc" data-open="${r.id}"><div style="display:flex;justify-content:space-between;align-items:start"><span class="mac">${mt(r)}${r.id.startsWith('c')?' · yours':r.id.startsWith('s')?' · shared':''}${r.se?' · '+SEA[r.se]:''}${fl(r)?' · '+[...fl(r)].map(x=>DL[x]).join(', '):''}</span><button class="star" data-star="${r.id}" aria-label="${saved?'Remove from':'Save to'} library" aria-pressed="${saved}">${saved?'★':'☆'}</button></div><h3>${esc(r.n)}</h3><span class="mac">${macT(r)}</span>${mbar(r)}</div>`}
 function drawLib(){
- const f=[['all','All'],['saved','Saved'],...(SHARED.length?[['shared',`Shared (${SHARED.length})`]]:[]),['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks'],['f','Run fuel']];
+ const f=[['all','All'],['saved','Saved'],...(SHARED.length?[['shared',`Shared (${SHARED.length})`]]:[]),['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks'],['f','Run fuel'],['ss','Summer'],['sw','Winter']];
  if(S.fil==='shared'&&!SHARED.length)S.fil='all';
  $('#lf').innerHTML=f.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${S.fil===k}">${l}</button>`).join('');
  const no=S.custom.filter(r=>!(r.k>0)),names=[...new Set(no.flatMap(r=>r.miss||[]))];
  $('#cst').innerHTML=no.length?`${no.length} of your recipes ${no.length>1?'have':'has'} no nutrition yet.${names.length?` Not in the nutrition table: <b>${names.map(esc).join(', ')}</b>.`:''} Edit a recipe to type its nutrition yourself${names.length?', or ask Claude to add '+(names.length>1?'these foods':'this food')+' to the table':''}.`:'';
- let list=all().filter(ok);if(S.fil==='saved')list=list.filter(r=>S.saved.includes(r.id));else if(S.fil==='shared')list=list.filter(r=>SHARED.includes(r));else if(S.fil!=='all')list=list.filter(r=>r.t.includes(S.fil));
+ let list=all().filter(ok);if(S.fil==='saved')list=list.filter(r=>S.saved.includes(r.id));else if(S.fil==='shared')list=list.filter(r=>SHARED.includes(r));else if(S.fil==='ss'||S.fil==='sw')list=list.filter(r=>r.se===S.fil[1]);else if(S.fil!=='all')list=list.filter(r=>r.t.includes(S.fil));
  const q=($('#rq').value||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
  if(q.length)list=list.filter(r=>{const h=(r.n+' '+(r.ing||[]).map(a=>a[0]).join(' ')).toLowerCase();return q.every(w=>h.includes(w))});
  $('#rg').innerHTML=list.length?list.map(card).join(''):`<p class="note">${q.length?'No recipes match your search.':S.fil==='saved'?'Nothing saved yet. Tap the star on any recipe to keep it here.':'No recipes here.'}</p>`;
@@ -117,7 +127,7 @@ function drawLib(){
 function openRecipe(id){
  const r=rec(id);if(!r)return;const d=$('#dlg'),saved=S.saved.includes(id);
  d.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px"><h2>${esc(r.n)}</h2><button class="star" data-star="${id}" aria-label="Save to library">${saved?'★':'☆'}</button></div>
- <p class="mac">${mt(r)} · ${macT(r)}</p>${mbar(r)}
+ <p class="mac">${mt(r)}${r.se?' · '+SEA[r.se]:''} · ${macT(r)}</p>${mbar(r)}
  <h3>Ingredients (1 serving)</h3><ul class="ing">${r.ing.map(([n,q,u])=>`<li>${esc(n)}: ${q}${u?' '+esc(u):''}</li>`).join('')}</ul>
  <h3>Method</h3><ol class="steps">${r.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${r.nt?`<p class="note">${esc(r.nt)}</p>`:''}${r.u&&/^https?:\/\//.test(r.u)?`<p class="note">Adapted from <a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.s||r.u)}</a></p>`:''}
  <div class="row"><button class="btn g" data-close>Close</button><button class="btn g" data-edit="${id}">${id.startsWith('c')?'Edit recipe':'Edit a copy'}</button>${id.startsWith('c')?`<button class="btn g" data-del="${id}">Delete</button>`:''}</div>`;
@@ -131,6 +141,7 @@ function addForm(pre){pre=pre||{};formPre=pre;editId=pre.id&&pre.id.startsWith('
  d.innerHTML=`<h2>${editId?'Edit recipe':pre.n?'Check and save recipe':'Add your own recipe'}</h2><div class="row" style="flex-direction:column;align-items:stretch">
  <label>Name<input type="text" id="cn" value="${esc(pre.n||'')}"></label>
  <label>Meal<select id="ct">${Object.entries(SLN).map(([k,v])=>`<option value="${k}"${pre.t===k?' selected':''}>${v}</option>`).join('')}</select></label>
+ <label>Season<select id="cse">${[['','All year'],['s','Summer'],['w','Winter']].map(([k,v])=>`<option value="${k}"${(pre.se||'')===k?' selected':''}>${v}</option>`).join('')}</select></label>
  <label>Ingredients, one per line (e.g. 80 g halloumi, 2 eggs, 1/2 avocado)<textarea id="ci">${esc((pre.ing||[]).map(a=>a[1]+(a[2]?' '+a[2]:'')+' '+a[0]).join('\n'))}</textarea></label>
  <div class="card" style="padding:10px;background:var(--bg)"><b>Nutrition per serving</b> <span class="tg" id="cnst"></span>
  <div class="row" style="margin-top:6px"><label>kcal<input type="number" min="0" id="ck" data-nut style="width:80px"></label><label>Carbs g<input type="number" min="0" id="cc" data-nut style="width:80px"></label><label>Protein g<input type="number" min="0" id="cp" data-nut style="width:80px"></label><label>Fat g<input type="number" min="0" id="cf" data-nut style="width:80px"></label></div>
@@ -159,7 +170,7 @@ function saveCustom(){
  const st=$('#cs').value.split('\n').map(x=>x.trim()).filter(Boolean);
  if(!n||!ing.length||!st.length){$('#cerr').textContent='Add a name, at least one ingredient and one step.';return}
  let d=[...document.querySelectorAll('[data-cd]:checked')].map(x=>x.dataset.cd).join('');if(d.includes('g')&&!d.includes('v'))d+='v';
- const r={id:editId||'c'+Date.now(),n,t:$('#ct').value,k:0,c:0,p:0,f:0,ing,st,d};
+ const r={id:editId||'c'+Date.now(),n,t:$('#ct').value,se:$('#cse').value,k:0,c:0,p:0,f:0,ing,st,d};
  ['u','s','nt'].forEach(k=>{if(formPre[k])r[k]=formPre[k]});
  const nut=calcNutrition(ing);
  ing.forEach((a,i)=>{if(a[3]==='Other'&&nut.aisles[i])a[3]=nut.aisles[i]});
@@ -353,7 +364,7 @@ function applyWeek(regen){
 
 // ---- backup and restore
 function backupForm(){
- const data=JSON.stringify({v:2,custom:S.custom,saved:S.saved,types:S.types,durs:S.durs,str:S.str,fix:S.fix,phase:S.phase,wt:S.wt,sex:S.sex,age:S.age,ht:S.ht,goal:S.goal,act:S.act,pset:S.pset,dur:S.dur,diet:S.diet,plan:S.plan,checked:S.checked,wk:S.wk,nx:S.nx});
+ const data=JSON.stringify({v:2,custom:S.custom,saved:S.saved,types:S.types,durs:S.durs,str:S.str,fix:S.fix,season:S.season,phase:S.phase,wt:S.wt,sex:S.sex,age:S.age,ht:S.ht,goal:S.goal,act:S.act,pset:S.pset,dur:S.dur,diet:S.diet,plan:S.plan,checked:S.checked,wk:S.wk,nx:S.nx});
  $('#dlg').innerHTML=`<h2>Backup and restore</h2><p class="note"><b>Back up:</b> copy the text below and keep it somewhere you can reach from your other device, such as a note, an email to yourself or a message.</p><textarea id="bkt" readonly style="min-height:90px">${esc(data)}</textarea><div class="row" style="margin-top:6px"><button class="btn" id="bkc">Copy backup</button></div><p class="note" style="margin-top:14px"><b>Restore:</b> paste a backup here. Its recipes are added to the ones already on this device. Your plan, profile and settings are replaced by the backup's.</p><textarea id="bki" placeholder="Paste backup text"></textarea><p class="note" id="bkm"></p><div class="row"><button class="btn" id="bkr">Restore</button><button class="btn g" data-close>Close</button></div>`;
  $('#dlg').showModal();
 }
@@ -363,7 +374,7 @@ function restoreBk(){
   const d=JSON.parse($('#bki').value.trim());
   if(!d||!Array.isArray(d.custom))throw 0;
   const have=new Set(S.custom.map(r=>r.id));let n=0;
-  d.custom.forEach(r=>{if(r&&r.id&&r.n&&!have.has(r.id)){const x={id:String(r.id),n:r.n,t:r.t,k:r.k,c:r.c,p:r.p,f:r.f,d:r.d||'',ing:r.ing||[],st:r.st||[]};['u','s','nt','man'].forEach(k=>{if(r[k])x[k]=r[k]});S.custom.push(x);n++}});
+  d.custom.forEach(r=>{if(r&&r.id&&r.n&&!have.has(r.id)){const x={id:String(r.id),n:r.n,t:r.t,k:r.k,c:r.c,p:r.p,f:r.f,d:r.d||'',ing:r.ing||[],st:r.st||[]};['u','s','nt','man','se'].forEach(k=>{if(r[k])x[k]=r[k]});S.custom.push(x);n++}});
   (d.saved||[]).forEach(x=>{if(!S.saved.includes(x))S.saved.push(x)});
   if(Array.isArray(d.types)&&d.types.length===7)S.types=d.types;
   if(Array.isArray(d.durs))S.durs=d.durs;
@@ -380,6 +391,7 @@ function restoreBk(){
   if(d.pset)S.pset=1;
   if(+d.dur)S.dur=+d.dur;
   if(Array.isArray(d.diet))S.diet=d.diet;
+  if(['','s','w'].includes(d.season))S.season=d.season;
   if(d.checked&&typeof d.checked==='object')S.checked=d.checked;
   if(typeof d.wk==='string'&&/^\d{4}-\d\d-\d\d$/.test(d.wk))S.wk=d.wk;
   const nx=d.nx;S.nx=nx&&Array.isArray(nx.plan)&&nx.plan.length===7&&Array.isArray(nx.types)&&nx.types.length===7?{phase:PH[nx.phase]?nx.phase:S.phase,types:nx.types,durs:Array.isArray(nx.durs)?nx.durs:[],str:Array.isArray(nx.str)?nx.str.map(Boolean):[],plan:nx.plan,checked:nx.checked&&typeof nx.checked==='object'?nx.checked:{}}:null;
@@ -398,6 +410,8 @@ document.addEventListener('click',e=>{
  const o=t.closest('[data-open]');if(o){openRecipe(o.dataset.open);return}
  const f=t.closest('[data-f]');if(f){S.fil=f.dataset.f;sv();drawLib();return}
  const dd=t.closest('[data-d]');if(dd){const k=dd.dataset.d;S.diet=S.diet.includes(k)?S.diet.filter(x=>x!==k):S.diet.concat(k);if(k==='g'&&S.diet.includes('g')&&!S.diet.includes('v'))S.diet.push('v');sv();genBoth();return}
+ {const b=t.closest('[data-se]');if(b){S.season=b.dataset.se;sv();genBoth();return}}
+ {const b=t.closest('[data-goto]');if(b){document.querySelector(`nav [data-t="${b.dataset.goto}"]`).click();scrollTo(0,0);return}}
  {const b=t.closest('[data-wv]');if(b){view=b.dataset.wv;if(view==='next'){ensureNext();sv()}draw();return}}
  if(t.closest('[data-close]'))$('#dlg').close();
  {const b=t.closest('[data-rv]');if(b){e.preventDefault();addForm(imported[+b.dataset.rv]);return}}
@@ -457,6 +471,7 @@ async function loadShared(){
  try{
   const res=await fetch('recipes-shared.json',{cache:'no-cache'});if(!res.ok)return;
   const list=(await res.json()).recipes||[],mine=new Set(S.custom.map(r=>'s'+r.id));
+  let tagged=false;list.forEach(r=>{const c=r&&r.se&&S.custom.find(x=>'s'+x.id===r.id);if(c&&c.se===undefined){c.se=r.se;tagged=true}});if(tagged)sv();
   list.forEach(r=>{if(!r||!r.id||!r.n||!Array.isArray(r.ing)||mine.has(r.id)||SHARED.some(x=>x.id===r.id))return;
    if(!r.man){const n=calcNutrition(r.ing);if(!n.missing.length&&n.k>0){r.k=n.k;r.c=n.c;r.p=n.p;r.f=n.f}}
    SHARED.push(r)});

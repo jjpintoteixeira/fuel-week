@@ -12,7 +12,7 @@
 <body>
 <div class="wrap">
 <header><div><h1>Fuel Week</h1><p>Meals matched to your training load, with the shopping list built in. <span id="syn" style="font-size:12px"></span></p></div></header>
-<nav role="tablist"><button role="tab" data-t="today" aria-selected="true">Today</button><button role="tab" data-t="plan" aria-selected="false">Week plan</button><button role="tab" data-t="shop" aria-selected="false">Grocery list</button><button role="tab" data-t="lib" aria-selected="false">Recipes</button><button role="tab" data-t="fuel" aria-selected="false">Fuelling</button><button role="tab" data-t="prof" aria-selected="false">Profile</button></nav>
+<nav role="tablist"><button role="tab" data-t="today" aria-selected="true">Today</button><button role="tab" data-t="plan" aria-selected="false">Week plan</button><button role="tab" data-t="shop" aria-selected="false">Grocery list</button><button role="tab" data-t="lib" aria-selected="false">Recipes</button><button role="tab" data-t="fuel" aria-selected="false">Fuelling</button><button role="tab" data-t="prof" aria-selected="false">Settings</button></nav>
 
 <section id="today"></section>
 <section id="fuel" class="hidden"></section>
@@ -25,14 +25,17 @@
   <button class="btn g" id="clr">Clear plan</button>
   <button class="btn g" id="rimp">Import week from Runna</button>
  </div>
- <div class="tab" id="dfl" style="margin:10px 0 0"></div><p class="note" id="phnote"></p>
+ <p class="note" id="prefs" style="margin-top:10px"></p><p class="note" id="phnote"></p>
  <div class="legend"><span><i style="background:var(--c)"></i>Carbs</span><span><i style="background:var(--p)"></i>Protein</span><span><i style="background:var(--f)"></i>Fat</span></div></div>
  <details class="card" id="fixc" style="margin-top:10px"><summary style="cursor:pointer"><b>Fixed meals</b> <span class="tg" id="fixs"></span></summary><p class="note">Pick a meal to have every weekday (Mon–Fri) and one for the weekend (Sat–Sun). Leave it on Auto to let the planner choose. Portions still scale to each day’s target.</p><div id="fixw"></div></details>
  <div class="days" id="days"></div>
  <p class="note">Targets are general sports-nutrition guidelines (g per kg body weight), not individual medical advice. Pick any recipe in a slot to build your own plan. Diet filters hide recipes that don't match; flags reflect typical ingredients, so check labels.</p>
 </section>
 
-<section id="prof" class="hidden"><div class="card"><h2>Your profile</h2><p class="note">These details set your calorie and macro targets for each day.</p>
+<section id="prof" class="hidden"><div class="card"><h2>Meal preferences</h2><p class="note">These apply to both weeks. Changing one picks new meals for the planner&#8217;s choices.</p>
+<h3 style="margin-top:10px">Season</h3><div class="tab" id="sea"></div><p class="note" id="seanote"></p>
+<h3 style="margin-top:10px">Dietary needs</h3><div class="tab" id="dfl"></div><p class="note">Only recipes that match every ticked need are used. Flags reflect typical ingredients, so check labels.</p></div>
+<div class="card" style="margin-top:10px"><h2>Your profile</h2><p class="note">These details set your calorie and macro targets for each day.</p>
 <div class="row" style="margin-top:8px">
 <label>Sex<select id="sex" data-pf="sex"><option value="">Prefer not to say</option><option value="f">Female</option><option value="m">Male</option></select></label>
 <label>Age<input type="number" id="age" data-pf="age" data-num="1" min="14" max="90" style="width:80px"></label>

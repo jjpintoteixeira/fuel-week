@@ -137,7 +137,8 @@
     "Simmer for 20 to 30 minutes, leaving the lid off if the sauce needs to thicken.",
     "Serve with a poached egg and season with salt and pepper."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "w"
   },
   {
    "id": "scpdf03",
@@ -186,7 +187,8 @@
     "Stirring continuously, add the milk, peanut butter and cinnamon.",
     "Take off the heat, transfer to a bowl and top with the chia seeds."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "w"
   },
   {
    "id": "scpdf04",
@@ -329,7 +331,8 @@
     "Top with the vanilla essence and milk. Put a lid on and refrigerate overnight.",
     "Enjoy the next day, cold or warmed up."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf07",
@@ -388,7 +391,8 @@
     "Mix everything (almonds chopped) in a glass jar. Stir well, cover and refrigerate overnight.",
     "Enjoy cold the next morning, or warm it in the microwave."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf08",
@@ -435,7 +439,8 @@
     "Mix the oats, chia seeds and cocoa powder in a jar with a lid, then stir in the milk. Refrigerate overnight.",
     "In the morning, stir the yoghurt through and enjoy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf09",
@@ -721,7 +726,8 @@
     "Serve warm."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf13",
@@ -795,7 +801,8 @@
     "Sprinkle the parmesan mixture over the fish and bake for 15 to 20 minutes, until golden and cooked through."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving. The beans are one 400 g tin, drained."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving. The beans are one 400 g tin, drained.",
+   "se": "w"
   },
   {
    "id": "scpdf14",
@@ -898,7 +905,8 @@
     "Warm the wrap in the pan for a minute, then spread with 1 tbsp yoghurt. Add the chicken, dot on the remaining yoghurt and sprinkle over the finely chopped pepper, lettuce and sesame seeds. Fold or roll the wrap.",
     "Serve with the mixed salad on the side."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf15",
@@ -967,7 +975,8 @@
     "Divide into two bowls, top with the chicken and garnish with the remaining coriander."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf16",
@@ -1130,7 +1139,8 @@
     "Add the couscous, chickpeas, diced pepper, lemon juice, oil, hummus, salt and pepper to a bowl.",
     "Toss and enjoy, warm if you prefer."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf18",
@@ -1222,7 +1232,8 @@
     "Serve the fish with the asparagus and corn on a bed of salad leaves. Drizzle with the dressing and add a dollop of guacamole."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "s"
   },
   {
    "id": "scpdf19",
@@ -1619,7 +1630,8 @@
     "Steam or boil the butternut until cooked.",
     "Toss the butternut, halloumi, spinach and cubed avocado in a bowl. Season with salt and pepper."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf24",
@@ -1712,7 +1724,8 @@
     "Serve with a salad of the spinach, cucumber, celery and green pepper, and the steamed baby potatoes. Season to taste."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf25",
@@ -1780,7 +1793,8 @@
     "Spoon the curried chickpeas over the sweet potato, crumble over the feta and sprinkle with parsley."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf26",
@@ -1878,7 +1892,8 @@
     "Plate the rice, top with the steak, crumble over the feta and scatter over the chopped cashews."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "s"
   },
   {
    "id": "scpdf27",
@@ -2444,7 +2459,8 @@
     "Garnish with halved cherry tomatoes, sliced cucumber, chilli flakes and parmesan."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "s"
   },
   {
    "id": "scpdf33",
@@ -2550,7 +2566,8 @@
     "Assemble: a sweet potato slice, the meat mixture, then another slice. Serve with the salad leaves."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf34",
@@ -2692,7 +2709,8 @@
     "Meanwhile boil the rice in 1 cup (250 ml) water for 10 to 15 minutes until cooked. Drain.",
     "Serve the curry over the rice."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "w"
   },
   {
    "id": "scpdf36",
@@ -2793,7 +2811,8 @@
     "Spread the hummus on a plate, top with the salad and kibbeh and garnish with mint."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf37",
@@ -2873,7 +2892,8 @@
     "Top the butternut with the mince, crumbled feta and crushed walnuts. Garnish with rocket."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf38",
@@ -2985,7 +3005,8 @@
     "Sprinkle over the chopped cashews and serve."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "s"
   },
   {
    "id": "scpdf39",
@@ -3109,7 +3130,8 @@
     "Mix the beans with the steamed sweetcorn, rocket and lemon juice.",
     "Top with the sliced avocado and serve."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf41",
@@ -3190,7 +3212,8 @@
     "Mix the mustard and honey, drizzle over and sprinkle with the pumpkin seeds."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf42",
@@ -3354,7 +3377,8 @@
     "Toss again before serving, topped with the beef."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "s"
   },
   {
    "id": "scpdf44",
@@ -3442,7 +3466,8 @@
     "Top with the roasted aubergine."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf45",
@@ -3529,7 +3554,8 @@
     "Serve the skewers with the rice, drizzle with the dressing and add the other lemon half in wedges."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "s"
   },
   {
    "id": "scpdf46",
@@ -3671,7 +3697,8 @@
     "Add the chickpeas and simmer for 5 more minutes. Season and serve hot."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf48",
@@ -3749,7 +3776,8 @@
     "Stir in the curry paste, stock and milk. Season with salt, pepper and basil. Boil for 20 minutes, until the potato is soft.",
     "Blend until smooth and serve hot."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "w"
   },
   {
    "id": "scpdf49",
@@ -3809,7 +3837,8 @@
     "Add the chopped carrot and rocket to a salad bowl, mix in the bulgur and dress with the vinegar and oil.",
     "Add the drained chickpeas, crumble over the feta and serve."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf50",
@@ -3982,7 +4011,8 @@
     "Spread the mashed avocado on the warmed wraps, add the spinach and falafels and fold up."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "s"
   },
   {
    "id": "scpdf52",
@@ -4068,7 +4098,8 @@
     "Put the spinach on the beans, top with the fish and serve the hummus on the side."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf53",
@@ -4149,7 +4180,8 @@
     "Top with sliced avocado."
    ],
    "s": "Recipes.pdf",
-   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving.",
+   "se": "w"
   },
   {
    "id": "scpdf54",
@@ -4213,7 +4245,8 @@
    "st": [
     "Blend everything with 1 cup (250 ml) water and 1 cup ice until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf55",
@@ -4253,7 +4286,8 @@
    "st": [
     "Blend everything with 2 ice cubes and 2 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf56",
@@ -4305,7 +4339,8 @@
    "st": [
     "Blend everything with 3 ice cubes and 4 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf57",
@@ -4351,7 +4386,8 @@
    "st": [
     "Blend everything with 2 ice cubes and 2 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf58",
@@ -4397,7 +4433,8 @@
    "st": [
     "Blend everything until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf59",
@@ -4449,7 +4486,8 @@
    "st": [
     "Blend everything with 2 ice cubes and 4 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf60",
@@ -4495,7 +4533,8 @@
    "st": [
     "Blend everything with 2 ice cubes and 4 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf61",
@@ -4541,7 +4580,8 @@
    "st": [
     "Blend everything until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf62",
@@ -4599,7 +4639,8 @@
    "st": [
     "Peel and chop the apple, then blend everything (about 6 almonds) until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf63",
@@ -4645,7 +4686,8 @@
    "st": [
     "Blend everything with 2 ice cubes and 2 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf64",
@@ -4691,7 +4733,8 @@
    "st": [
     "Blend everything with 3 ice cubes and 4 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf65",
@@ -4731,7 +4774,8 @@
    "st": [
     "Blend everything with 3 ice cubes and 4 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   },
   {
    "id": "scpdf66",
@@ -4783,7 +4827,8 @@
    "st": [
     "Blend everything with 2 ice cubes and 4 tbsp water until creamy."
    ],
-   "s": "Recipes.pdf"
+   "s": "Recipes.pdf",
+   "se": "s"
   }
  ]
 }
