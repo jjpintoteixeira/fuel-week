@@ -45,10 +45,16 @@ const mbar=r=>{const t=r.c*4+r.p*4+r.f*9;return t>0?`<div class="bar" style="mar
 
 // ---- generate
 function gen(){W.plan=genPlan(W,avail());sv();draw()}
-// Season and diet settings apply to both weeks. Meals the user picked (m:1) stay if they still fit the diet, and run fuel stays;
-// the planner's own picks are chosen again.
+// Replace only the out-of-season meals in both weeks (fixed meals and run fuel stay), each with the planner's in-season pick.
+function swapSeason(){
+ const fixd=(i,k)=>{const f=S.fix&&S.fix[k];return f&&(i<5?f.wd:f.we)};
+ const redo=(plan,fresh)=>plan.forEach((day,i)=>SLOTS.forEach(([k])=>{const e=day[k],r=e&&rec(e.id);if(k==='f'||!r||!r.se||r.se===S.season||e.m||fixd(i,k)===e.id)return;if(fresh[i][k])day[k]=fresh[i][k]}));
+ redo(S.plan,genPlan(S,avail()));if(S.nx)redo(S.nx.plan,genPlan({...S,...S.nx},avail()));
+ sv();draw();$('#searp').textContent='Done';
+}
+// Diet settings apply to both weeks: only meals that no longer fit are replaced, with the planner's pick.
 function genBoth(){
- const redo=(plan,fresh)=>plan.forEach((day,i)=>SLOTS.forEach(([k])=>{const e=day[k];if(k==='f'||(e&&e.m&&rec(e.id)&&ok(rec(e.id))))return;if(fresh[i][k])day[k]=fresh[i][k];else delete day[k]}));
+ const redo=(plan,fresh)=>plan.forEach((day,i)=>SLOTS.forEach(([k])=>{const e=day[k],r=e&&rec(e.id);if(!r||ok(r))return;if(fresh[i][k]&&k!=='f')day[k]=fresh[i][k];else delete day[k]}));
  redo(S.plan,genPlan(S,avail()));if(S.nx)redo(S.nx.plan,genPlan({...S,...S.nx},avail()));
  sv();draw();
 }
@@ -59,7 +65,7 @@ function draw(){
  $('#wkv').innerHTML=wkBar();
  drawProfile();$('#phnote').textContent=PH[W.phase][5];
  $('#sea').innerHTML=Object.entries(SEA).map(([k,l])=>`<button class="chip" data-se="${k}" aria-pressed="${(S.season||'')===k}">${l}</button>`).join('');
- $('#seanote').textContent=S.season?`The planner leaves out ${S.season==='s'?'winter':'summer'} recipes (${S.season==='s'?'soups, stews, curries, bakes, porridge':'salads, smoothies, overnight oats, cold bowls'}). All-year recipes are always used, and you can still pick any recipe yourself.`:'Every recipe can be picked, whatever the season. Choose Summer or Winter to keep meals in season.';
+ $('#seanote').innerHTML=(S.season?`The planner leaves out ${S.season==='s'?'winter':'summer'} recipes (${S.season==='s'?'soups, stews, curries, bakes, porridge':'salads, smoothies, overnight oats, cold bowls'}). All-year recipes are always used, and you can still pick any recipe yourself.`:'Every recipe can be picked, whatever the season. Choose Summer or Winter to keep meals in season.')+` Your current plans are not changed: the season is used the next time meals are generated.${S.season?` <br><button class="btn g s" id="searp" style="margin-top:6px">Swap out-of-season meals now</button>`:''}`;
  const pf=[S.season?SEA[S.season]+' recipes':'',...S.diet.map(x=>DL[x])].filter(Boolean);
  $('#prefs').innerHTML=(pf.length?`<b>${pf.join(' · ')}</b>`:'Any season, no dietary filters')+' · <a data-goto="prof">change in Settings</a>';
  $('#dfl').innerHTML=Object.entries(DL).map(([k,l])=>`<button class="chip" data-d="${k}" aria-pressed="${S.diet.includes(k)}">${l}</button>`).join('');
@@ -410,7 +416,7 @@ document.addEventListener('click',e=>{
  const o=t.closest('[data-open]');if(o){openRecipe(o.dataset.open);return}
  const f=t.closest('[data-f]');if(f){S.fil=f.dataset.f;sv();drawLib();return}
  const dd=t.closest('[data-d]');if(dd){const k=dd.dataset.d;S.diet=S.diet.includes(k)?S.diet.filter(x=>x!==k):S.diet.concat(k);if(k==='g'&&S.diet.includes('g')&&!S.diet.includes('v'))S.diet.push('v');sv();genBoth();return}
- {const b=t.closest('[data-se]');if(b){S.season=b.dataset.se;sv();genBoth();return}}
+ {const b=t.closest('[data-se]');if(b){S.season=b.dataset.se;sv();draw();return}}
  {const b=t.closest('[data-goto]');if(b){document.querySelector(`nav [data-t="${b.dataset.goto}"]`).click();scrollTo(0,0);return}}
  {const b=t.closest('[data-wv]');if(b){view=b.dataset.wv;if(view==='next'){ensureNext();sv()}draw();return}}
  if(t.closest('[data-close]'))$('#dlg').close();
@@ -419,6 +425,7 @@ document.addEventListener('click',e=>{
  {const b=t.closest('[data-del]');if(b){if(b.dataset.armed)delRec(b.dataset.del);else{b.dataset.armed=1;b.textContent='Tap again to delete'}return}}
  switch(t.id){
   case'gen':gen();break;
+  case'searp':swapSeason();break;
   case'clr':W.plan=DAYS.map(()=>({}));sv();draw();break;
   case'addr':addForm();break;
   case'photo':photoForm();break;
