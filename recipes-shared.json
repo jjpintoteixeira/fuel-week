@@ -1,0 +1,4789 @@
+{
+ "recipes": [
+  {
+   "id": "scpdf01",
+   "n": "Avo & Hummus on Toast",
+   "t": "b",
+   "k": 220,
+   "c": 24,
+   "p": 8,
+   "f": 12,
+   "d": "vgd",
+   "ing": [
+    [
+     "Avocado",
+     0.33,
+     "",
+     "Produce"
+    ],
+    [
+     "Lemon juice",
+     1,
+     "tbsp",
+     "Produce"
+    ],
+    [
+     "Low-fat hummus",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Multigrain bread",
+     1,
+     "slices",
+     "Bakery"
+    ],
+    [
+     "Chilli flakes",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Pumpkin seeds",
+     1,
+     "tsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Mash the avocado with the lemon juice, hummus, salt, pepper and chilli.",
+    "Toast the bread and spread with the avocado mixture. Sprinkle the pumpkin seeds on top."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf02",
+   "n": "Bolognaise and Poached Egg",
+   "t": "b",
+   "k": 335,
+   "c": 24,
+   "p": 27,
+   "f": 14,
+   "d": "fd",
+   "ing": [
+    [
+     "Dried basil",
+     1,
+     "pinch",
+     "Produce"
+    ],
+    [
+     "Egg",
+     1,
+     "",
+     "Dairy"
+    ],
+    [
+     "Garlic cloves",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Extra-lean beef mince",
+     80,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Chopped tomatoes",
+     200,
+     "g",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Add the oil to a non-stick pan.",
+    "Cook the mince over a medium heat until browned right through. Drain off any excess fat, then add the diced onion and crushed garlic and cook for 2 to 3 minutes.",
+    "Add the tinned tomatoes and dried basil and bring to the boil.",
+    "Simmer for 20 to 30 minutes, leaving the lid off if the sauce needs to thicken.",
+    "Serve with a poached egg and season with salt and pepper."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf03",
+   "n": "Nutty Oats",
+   "t": "b",
+   "k": 331,
+   "c": 38,
+   "p": 14,
+   "f": 14,
+   "d": "v",
+   "ing": [
+    [
+     "Rolled oats",
+     40,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Low-fat milk",
+     125,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Peanut butter",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Cinnamon",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Bring 1 cup (250 ml) water to the boil in a pot.",
+    "Add the oats and simmer for 15 minutes.",
+    "Stirring continuously, add the milk, peanut butter and cinnamon.",
+    "Take off the heat, transfer to a bowl and top with the chia seeds."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf04",
+   "n": "Avo and Egg on Toast",
+   "t": "b",
+   "k": 289,
+   "c": 23,
+   "p": 13,
+   "f": 17,
+   "d": "vd",
+   "ing": [
+    [
+     "Multigrain bread",
+     1,
+     "slices",
+     "Bakery"
+    ],
+    [
+     "Avocado",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Egg",
+     1,
+     "",
+     "Dairy"
+    ],
+    [
+     "Lemon juice",
+     1,
+     "tbsp",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Boil or poach the egg as you like.",
+    "Toast the bread.",
+    "Mash the avocado with the lemon juice, salt and pepper. Spread onto the toast and place the egg on top."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf05",
+   "n": "Peanut Butter Toast",
+   "t": "b",
+   "k": 324,
+   "c": 55,
+   "p": 10,
+   "f": 10,
+   "d": "vd",
+   "ing": [
+    [
+     "Peanut butter",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Honey",
+     2,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Multigrain bread",
+     1,
+     "slices",
+     "Bakery"
+    ],
+    [
+     "Green apple",
+     1,
+     "",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Toast the bread and spread with the peanut butter and honey.",
+    "Eat with the apple."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf06",
+   "n": "Almond Overnight Oats",
+   "t": "b",
+   "k": 313,
+   "c": 40,
+   "p": 14,
+   "f": 11,
+   "d": "v",
+   "ing": [
+    [
+     "Almonds",
+     7,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Low-fat milk",
+     190,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Rolled oats",
+     40,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Vanilla essence",
+     0.5,
+     "tsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Add the oats, chia seeds and roughly chopped almonds (about 6) to a jar or container.",
+    "Top with the vanilla essence and milk. Put a lid on and refrigerate overnight.",
+    "Enjoy the next day, cold or warmed up."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf07",
+   "n": "Overnight Blueberry Oats",
+   "t": "b",
+   "k": 301,
+   "c": 39,
+   "p": 11,
+   "f": 12,
+   "d": "v",
+   "ing": [
+    [
+     "Almonds",
+     9,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Blueberries",
+     38,
+     "g",
+     "Produce"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat milk",
+     125,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Rolled oats",
+     20,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Vanilla essence",
+     1,
+     "tsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Mix everything (almonds chopped) in a glass jar. Stir well, cover and refrigerate overnight.",
+    "Enjoy cold the next morning, or warm it in the microwave."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf08",
+   "n": "Choc Overnight Oats",
+   "t": "b",
+   "k": 309,
+   "c": 42,
+   "p": 15,
+   "f": 10,
+   "d": "v",
+   "ing": [
+    [
+     "Cocoa powder",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat milk",
+     190,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Rolled oats",
+     40,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     60,
+     "g",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Mix the oats, chia seeds and cocoa powder in a jar with a lid, then stir in the milk. Refrigerate overnight.",
+    "In the morning, stir the yoghurt through and enjoy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf09",
+   "n": "Apple and Nut Butter Toast",
+   "t": "b",
+   "k": 353,
+   "c": 59,
+   "p": 10,
+   "f": 11,
+   "d": "vgd",
+   "ing": [
+    [
+     "Multigrain bread",
+     1,
+     "slices",
+     "Bakery"
+    ],
+    [
+     "Peanut butter",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Maple syrup",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Green apple",
+     1,
+     "",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Toast the bread and spread with the peanut butter and maple syrup. Sprinkle the chia seeds on top.",
+    "Eat with the apple."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf10",
+   "n": "Halloumi and Spinach Bowl",
+   "t": "b",
+   "k": 300,
+   "c": 5,
+   "p": 14,
+   "f": 25,
+   "d": "vf",
+   "ing": [
+    [
+     "Avocado",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Halloumi",
+     60,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     30,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Heat the olive oil in a pan. Sauté the sliced halloumi and chopped spinach for 5 minutes. Season with salt and pepper.",
+    "Transfer to a bowl and top with the sliced avocado."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf11",
+   "n": "Green Dream Beef Noodles",
+   "t": "ld",
+   "k": 489,
+   "c": 55,
+   "p": 43,
+   "f": 13,
+   "d": "d",
+   "ing": [
+    [
+     "Olive oil",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Lean beef steak strips",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Garlic cloves",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Low-sodium soy sauce",
+     2,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Ginger",
+     1,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Vegetable broth",
+     250,
+     "ml",
+     "Pantry"
+    ],
+    [
+     "Snap peas",
+     33,
+     "g",
+     "Produce"
+    ],
+    [
+     "Button mushrooms",
+     35,
+     "g",
+     "Produce"
+    ],
+    [
+     "Green beans",
+     110,
+     "g",
+     "Produce"
+    ],
+    [
+     "Baby spinach",
+     30,
+     "g",
+     "Produce"
+    ],
+    [
+     "Wholewheat spaghetti",
+     50,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Fresh coriander",
+     10,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Heat the oil in a pot over medium heat. Add the beef strips, minced garlic, soy sauce and ginger and sauté for 5 minutes. Add the broth and bring to the boil.",
+    "Add the halved snap peas, green beans and halved mushrooms. Reduce to a simmer and cook until the green beans have softened.",
+    "Meanwhile, cook the spaghetti according to the packet instructions and drain.",
+    "Stir the spinach and spaghetti into the pot.",
+    "Serve in bowls topped with fresh coriander."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf12",
+   "n": "Bean Chilli Pot",
+   "t": "ld",
+   "k": 487,
+   "c": 72,
+   "p": 27,
+   "f": 12,
+   "d": "vgfd",
+   "ing": [
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Curry powder",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     80,
+     "g",
+     "Produce"
+    ],
+    [
+     "Yellow bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Black beans (tinned, drained)",
+     170,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Kidney beans (tinned, drained)",
+     85,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Nutritional yeast",
+     1.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Light coconut milk",
+     3,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Cherry tomatoes",
+     113,
+     "g",
+     "Produce"
+    ],
+    [
+     "Broccoli florets",
+     90,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Heat the olive oil in a small pot.",
+    "Add the curry powder, onion and chopped pepper and fry until the onion is translucent.",
+    "Add the beans, nutritional yeast, salt, pepper, coconut milk and halved tomatoes and simmer for 10 to 15 minutes over a low-medium heat.",
+    "Steam the broccoli and add to the pot.",
+    "Serve warm."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf13",
+   "n": "Baked Fish and Butter Beans",
+   "t": "ld",
+   "k": 435,
+   "c": 35,
+   "p": 39,
+   "f": 15,
+   "d": "f",
+   "ing": [
+    [
+     "Butter beans (tinned, drained)",
+     120,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Parmesan",
+     15,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Garlic cloves",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     2,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Dried rosemary",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Fennel seeds",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Chopped tomatoes",
+     200,
+     "g",
+     "Pantry"
+    ],
+    [
+     "White fish fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ]
+   ],
+   "st": [
+    "Heat 2 tsp olive oil in an oven-proof frying pan. Cook the onion and crushed garlic until softened, then add the fennel seeds and cook for 1 to 2 minutes.",
+    "Add the tomatoes and simmer until slightly thickened (5 to 8 minutes), then stir in the butter beans and season with salt and pepper.",
+    "Heat the oven to 180 °C. Place the fish into the saucy beans. Toss the rosemary and grated parmesan with the remaining olive oil.",
+    "Sprinkle the parmesan mixture over the fish and bake for 15 to 20 minutes, until golden and cooked through."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving. The beans are one 400 g tin, drained."
+  },
+  {
+   "id": "scpdf14",
+   "n": "Lemon & Yoghurt Chicken Flatbread",
+   "t": "ld",
+   "k": 538,
+   "c": 46,
+   "p": 38,
+   "f": 23,
+   "d": "",
+   "ing": [
+    [
+     "Yellow bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Cinnamon",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Garlic cloves",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Lemon",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Lettuce",
+     18,
+     "g",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     2,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Dried oregano",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Mixed salad",
+     100,
+     "g",
+     "Produce"
+    ],
+    [
+     "Salt",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Sesame seeds",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Multigrain wrap",
+     1,
+     "",
+     "Bakery"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     2,
+     "tbsp",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Put the chicken strips in a bowl. Peel strips of zest from the lemon, then juice it. Add the zest and half the juice to the chicken with the oregano, crushed garlic, cinnamon and 1 tsp olive oil. Mix, cover and chill for an hour (no longer: the lemon starts to “cook” the chicken).",
+    "Heat 1 tsp olive oil in a griddle pan and cook the chicken for a couple of minutes on each side, until just cooked through. Season with salt and pepper.",
+    "Warm the wrap in the pan for a minute, then spread with 1 tbsp yoghurt. Add the chicken, dot on the remaining yoghurt and sprinkle over the finely chopped pepper, lettuce and sesame seeds. Fold or roll the wrap.",
+    "Serve with the mixed salad on the side."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf15",
+   "n": "Thai Red Chicken Soup",
+   "t": "ld",
+   "k": 543,
+   "c": 57,
+   "p": 39,
+   "f": 21,
+   "d": "fd",
+   "ing": [
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Fresh coriander",
+     15,
+     "g",
+     "Produce"
+    ],
+    [
+     "Butternut squash",
+     250,
+     "g",
+     "Produce"
+    ],
+    [
+     "Thai red curry paste",
+     40,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Light coconut milk",
+     200,
+     "ml",
+     "Pantry"
+    ],
+    [
+     "Broccoli florets",
+     250,
+     "g",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.5,
+     "pinch",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Sit the chicken in a large deep pot.",
+    "Slice the coriander stalks (keep some leaves for garnish) and add to the pot with the butternut chunks, curry paste, coconut milk and 500 ml water.",
+    "Cover and simmer on medium heat for 20 minutes. Take out the chicken (once cooked) and shred it. Add the broccoli and simmer for another 20 minutes, until the butternut is soft.",
+    "Mash some of the butternut to thicken the soup, then season with salt and pepper.",
+    "Divide into two bowls, top with the chicken and garnish with the remaining coriander."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf16",
+   "n": "Malaysian-style Beef Noodles",
+   "t": "ld",
+   "k": 486,
+   "c": 39,
+   "p": 35,
+   "f": 25,
+   "d": "d",
+   "ing": [
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spring onions",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Turmeric",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Curry powder",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Garlic cloves",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Ginger",
+     0.5,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Lean beef steak strips",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Sweetcorn",
+     100,
+     "g",
+     "Frozen"
+    ],
+    [
+     "Light coconut milk",
+     150,
+     "ml",
+     "Pantry"
+    ],
+    [
+     "Snap peas",
+     33,
+     "g",
+     "Produce"
+    ],
+    [
+     "Low-sodium soy sauce",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Lime",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Zucchini noodles",
+     50,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Heat the oil in a large non-stick pan. Add the sliced spring onion, turmeric, curry powder, crushed garlic, ginger and beef strips. Cook on medium heat for 5 minutes, until the onion softens and the beef is browned.",
+    "Add the corn, then pour in the coconut milk. Bring to the boil, stir in the mangetout, then season with the soy sauce and the juice of one lime.",
+    "Cook the noodles according to the packet, drain and add to bowls. Spoon over the veg and sauce and serve with the other lime cut into wedges."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf17",
+   "n": "Chickpea & Yellow Pepper Bowl",
+   "t": "ld",
+   "k": 481,
+   "c": 81,
+   "p": 18,
+   "f": 10,
+   "d": "vgd",
+   "ing": [
+    [
+     "Yellow bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Chickpeas (tinned, drained)",
+     125,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Wholewheat couscous",
+     60,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Low-fat hummus",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Lemon juice",
+     1,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.25,
+     "tsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Cook the couscous as per the packet (about ¾ cup water).",
+    "Add the couscous, chickpeas, diced pepper, lemon juice, oil, hummus, salt and pepper to a bowl.",
+    "Toss and enjoy, warm if you prefer."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf18",
+   "n": "Grilled Fish with Chilli-lime Corn and Asparagus",
+   "t": "ld",
+   "k": 418,
+   "c": 44,
+   "p": 32,
+   "f": 16,
+   "d": "fd",
+   "ing": [
+    [
+     "Lime",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Red chilli",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     1.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Sweetcorn",
+     165,
+     "g",
+     "Frozen"
+    ],
+    [
+     "Asparagus",
+     150,
+     "g",
+     "Produce"
+    ],
+    [
+     "Rice vinegar",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spring onions",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "White fish fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Mixed seeds",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Mixed herbs",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Mixed salad leaves",
+     10,
+     "g",
+     "Produce"
+    ],
+    [
+     "Guacamole",
+     2,
+     "tbsp",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Add the lime zest, half the chopped chilli, 1 tsp olive oil, the sweetcorn and asparagus to a pan. Sauté for 10 minutes on medium heat, until the corn is slightly charred.",
+    "Meanwhile, mix the lime juice, vinegar, chopped spring onion, 1 tsp olive oil and the remaining chilli for the dressing.",
+    "In the same pan, fry the fish in the last 1 tsp olive oil with the mixed seeds and herbs until cooked through, about 5 minutes each side.",
+    "Serve the fish with the asparagus and corn on a bed of salad leaves. Drizzle with the dressing and add a dollop of guacamole."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf19",
+   "n": "Spinach-Stuffed Chicken Breast",
+   "t": "ld",
+   "k": 491,
+   "c": 59,
+   "p": 39,
+   "f": 11,
+   "d": "f",
+   "ing": [
+    [
+     "Brown rice",
+     48,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Low-fat cottage cheese",
+     23,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Garlic powder",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     30,
+     "g",
+     "Produce"
+    ],
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Mixed green vegetables",
+     150,
+     "g",
+     "Frozen"
+    ],
+    [
+     "Salt",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "pinch",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Boil the rice in 2 cups (500 ml) water for 20 minutes or until cooked. Drain.",
+    "Mix the cottage cheese, chopped spinach and garlic powder in a bowl. Butterfly the chicken breasts and spread the mixture over.",
+    "Roll up the breasts tightly, brush with olive oil and secure with toothpicks.",
+    "Bake in a greased dish for 30 minutes, until the chicken is cooked through. Remove the toothpicks.",
+    "Serve with the cooked green vegetables and rice. Season with salt and pepper."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf20",
+   "n": "Honey-Baked Fish Fillets",
+   "t": "ld",
+   "k": 511,
+   "c": 65,
+   "p": 27,
+   "f": 16,
+   "d": "fd",
+   "ing": [
+    [
+     "Brown rice",
+     40,
+     "g",
+     "Pantry"
+    ],
+    [
+     "White fish fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Honey",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Orange",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Mixed herbs",
+     0.75,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Gem squash",
+     1,
+     "",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C and cook the rice as per the packet.",
+    "Place the fish on a piece of foil (or two).",
+    "Mix the olive oil, honey, salt, pepper, orange juice and herbs and spread over the fish. Close the foil and bake for 10 minutes.",
+    "Open the foil and cook for a further 5 minutes.",
+    "Steam or boil the gem squash until soft. Remove the seeds and serve with the fish and rice."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf21",
+   "n": "Chicken & Rice Bowl",
+   "t": "ld",
+   "k": 469,
+   "c": 55,
+   "p": 37,
+   "f": 11,
+   "d": "fd",
+   "ing": [
+    [
+     "Broccoli florets",
+     90,
+     "g",
+     "Produce"
+    ],
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Garlic cloves",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Frozen peas",
+     73,
+     "g",
+     "Frozen"
+    ],
+    [
+     "Mixed herbs",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Lemon",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Wholegrain mustard",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Basmati rice",
+     45,
+     "g",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Mix the olive oil, mustard, lemon juice, herbs and crushed garlic. Rub into the chicken.",
+    "Boil the rice in 2 cups (500 ml) water for 10 to 15 minutes until cooked. Drain.",
+    "Fry the chicken in a non-stick pan over medium heat until done. Steam the peas and broccoli.",
+    "Slice the chicken and add to bowls with the rice, peas and broccoli."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf22",
+   "n": "Spicy Sweet Potato & Black Bean Burger",
+   "t": "ld",
+   "k": 435,
+   "c": 52,
+   "p": 19,
+   "f": 17,
+   "d": "vf",
+   "ing": [
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Red onion",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Feta",
+     30,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Garlic cloves",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Ground cumin",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Paprika",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Sweet potato",
+     90,
+     "g",
+     "Produce"
+    ],
+    [
+     "Black beans (tinned, drained)",
+     100,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Egg",
+     0.5,
+     "",
+     "Dairy"
+    ],
+    [
+     "Mixed salad leaves",
+     20,
+     "g",
+     "Produce"
+    ],
+    [
+     "Cooked beetroot",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Low-fat hummus",
+     1.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Harissa paste",
+     1,
+     "tbsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 200 °C.",
+    "Fry the onion in the olive oil until soft. Add the garlic and spices and cook for 2 more minutes. Transfer to a large bowl.",
+    "Add the steamed and mashed sweet potato, black beans and whisked egg and mash until well combined. Chill for 30 minutes if you have time; they hold their shape better.",
+    "Shape into two palm-sized patties on a lined baking tray and bake for 25 to 30 minutes until golden.",
+    "Serve on salad leaves, topped with hummus, crumbled feta (half per serving), sliced beetroot and harissa."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving. Keep tomorrow’s portion separate and assemble it then."
+  },
+  {
+   "id": "scpdf23",
+   "n": "Halloumi and Butternut Salad",
+   "t": "ld",
+   "k": 495,
+   "c": 27,
+   "p": 21,
+   "f": 36,
+   "d": "vf",
+   "ing": [
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Halloumi",
+     80,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Butternut squash",
+     150,
+     "g",
+     "Produce"
+    ],
+    [
+     "Spinach",
+     45,
+     "g",
+     "Produce"
+    ],
+    [
+     "Avocado",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Heat the olive oil in a pan over medium heat.",
+    "Slice the halloumi and sauté until golden.",
+    "Steam or boil the butternut until cooked.",
+    "Toss the butternut, halloumi, spinach and cubed avocado in a bowl. Season with salt and pepper."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf24",
+   "n": "Chicken Parmesan & Baby Potatoes",
+   "t": "ld",
+   "k": 431,
+   "c": 35,
+   "p": 43,
+   "f": 14,
+   "d": "",
+   "ing": [
+    [
+     "Cucumber",
+     38,
+     "g",
+     "Produce"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Green bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Italian rub",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     30,
+     "g",
+     "Produce"
+    ],
+    [
+     "Celery",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Eggs",
+     1,
+     "",
+     "Dairy"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Parmesan",
+     10,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Wholemeal flour",
+     12,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Baby potatoes",
+     100,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Mix the flour, Italian rub and grated parmesan in a bowl.",
+    "Butterfly the chicken breasts to flatten and dip into the beaten eggs.",
+    "Coat the chicken in the parmesan mixture.",
+    "Heat the olive oil in a pan over medium heat and fry the chicken until golden and crispy.",
+    "Serve with a salad of the spinach, cucumber, celery and green pepper, and the steamed baby potatoes. Season to taste."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf25",
+   "n": "Chickpea-Stuffed Sweet Potato",
+   "t": "ld",
+   "k": 517,
+   "c": 66,
+   "p": 16,
+   "f": 22,
+   "d": "v",
+   "ing": [
+    [
+     "Wholemeal flour",
+     8,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Feta",
+     30,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Chickpeas (tinned, drained)",
+     100,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Curry powder",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Light coconut milk",
+     125,
+     "ml",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Fresh parsley",
+     1,
+     "g",
+     "Produce"
+    ],
+    [
+     "Sweet potato",
+     150,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Poke holes in the sweet potato and bake on a tray for 40 minutes with the skin on, until soft inside.",
+    "Heat the olive oil in a small pan, add the chickpeas and curry powder and sauté for 5 minutes. Stir in the flour and coconut milk.",
+    "Spoon the curried chickpeas over the sweet potato, crumble over the feta and sprinkle with parsley."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf26",
+   "n": "Grilled Steak with Tabbouleh Rice",
+   "t": "ld",
+   "k": 486,
+   "c": 48,
+   "p": 37,
+   "f": 19,
+   "d": "f",
+   "ing": [
+    [
+     "Lean beef steak",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Yellow bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Feta",
+     20,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Lemon",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Fresh mint",
+     10,
+     "g",
+     "Produce"
+    ],
+    [
+     "Cashews",
+     4.5,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spring onions",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Fresh parsley",
+     50,
+     "g",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Cayenne pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Brown rice",
+     40,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Cook the rice according to the packet, drain and put in a bowl.",
+    "Stir the chopped mint, parsley and spring onion through the rice with the lemon zest and juice, oil, sliced yellow pepper and a pinch of cayenne. Taste and season.",
+    "Heat a griddle pan on high. Rub a little oil, salt and pepper into the steak and griddle for 2 to 3 minutes each side for medium-rare, turning every minute, or to your liking. Rest for a couple of minutes and slice.",
+    "Plate the rice, top with the steak, crumble over the feta and scatter over the chopped cashews."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf27",
+   "n": "Spinach Pasta",
+   "t": "ld",
+   "k": 510,
+   "c": 83,
+   "p": 20,
+   "f": 14,
+   "d": "v",
+   "ing": [
+    [
+     "Feta",
+     30,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Garlic cloves",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Wholewheat pasta",
+     100,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Baby spinach",
+     30,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Boil the pasta in 500 ml water for 10 to 15 minutes until cooked. Drain.",
+    "Heat the olive oil in a pan over medium heat and fry the diced onion until soft. Add the garlic, salt, pepper and spinach and sauté. Crumble the feta into the pan.",
+    "Top the pasta with the spinach mixture."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf28",
+   "n": "Blackened Chicken and Sorghum",
+   "t": "ld",
+   "k": 468,
+   "c": 53,
+   "p": 36,
+   "f": 16,
+   "d": "fd",
+   "ing": [
+    [
+     "Sorghum",
+     48,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Ground allspice",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Avocado",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Yellow bell pepper",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Red chilli",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Fresh coriander",
+     4,
+     "g",
+     "Produce"
+    ],
+    [
+     "Lime",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Fresh mint",
+     5,
+     "g",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spring onions",
+     1.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Paprika",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Baby spinach",
+     30,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Cook the sorghum as per the packet (about 2 cups water).",
+    "Blitz the chilli, spinach, trimmed spring onion, coriander (keep a few leaves) and the leafy half of the mint in a processor until finely chopped.",
+    "Toss the chicken with salt, pepper, allspice and paprika on greaseproof paper. Fold the paper over and bash the chicken to 1.5 cm thick with a rolling pin.",
+    "Fry in 1 tsp olive oil, turning after 3 to 4 minutes, until blackened and cooked through.",
+    "De-seed the peppers. Cut the chicken into 8 strips and add to the pan with the peppers, tossing regularly.",
+    "Toss the sorghum with the blitzed greens, the lime juice and 1 tsp olive oil, and season.",
+    "Top with the peppers, curls of avocado and the sliced chicken with its juices."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf29",
+   "n": "Killer Kedgeree",
+   "t": "ld",
+   "k": 435,
+   "c": 52,
+   "p": 35,
+   "f": 9,
+   "d": "f",
+   "ing": [
+    [
+     "Basmati rice",
+     45,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Frozen peas",
+     60,
+     "g",
+     "Frozen"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "White fish fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Ginger",
+     1,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Ground cumin",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Red chilli",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Spring onions",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Ground coriander",
+     0.5,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Mustard seeds",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Turmeric",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     1,
+     "tbsp",
+     "Dairy"
+    ],
+    [
+     "Lemon",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Eggs",
+     1,
+     "",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Boil the rice for 20 to 30 minutes. Drain.",
+    "Boil the peas in a separate pot until bright green, about 10 minutes.",
+    "Heat the oil in a pan over medium-high heat. Add the cubed fish, ginger, cumin, salt and pepper and fry for 5 minutes, then add the chopped chilli, spring onion, coriander, mustard seeds and turmeric.",
+    "Add the rice and peas, combine well and cook for another 5 minutes.",
+    "Serve with sliced boiled egg, a squeeze of lemon and dollops of yoghurt."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf30",
+   "n": "Seared Turmeric Chicken",
+   "t": "ld",
+   "k": 565,
+   "c": 49,
+   "p": 37,
+   "f": 26,
+   "d": "",
+   "ing": [
+    [
+     "Mixed herbs",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Turmeric",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Baby spinach",
+     60,
+     "g",
+     "Produce"
+    ],
+    [
+     "Wholewheat couscous",
+     44,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Fresh mint",
+     10,
+     "g",
+     "Produce"
+    ],
+    [
+     "Lemon",
+     0.75,
+     "",
+     "Produce"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     1,
+     "tbsp",
+     "Dairy"
+    ],
+    [
+     "Hot chilli sauce",
+     1,
+     "tbsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "For the marinade, mix the herbs, turmeric, a pinch each of salt and pepper and the oil. Toss the chicken in it and set aside.",
+    "Blanch the spinach in boiling water until just tender but still bright. Drain, keeping the water.",
+    "Just cover the couscous with the hot greens water (about ⅓ cup), season, cover with a plate and leave for 10 minutes. Stir in the chopped mint and the juice of half the lemon.",
+    "Cook the chicken in a hot frying pan for 4 minutes each side, until cooked through.",
+    "Serve with the couscous, greens, yoghurt, a lemon wedge and a drizzle of chilli sauce."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf31",
+   "n": "Mushroom and Couscous Bowl",
+   "t": "ld",
+   "k": 490,
+   "c": 56,
+   "p": 14,
+   "f": 24,
+   "d": "v",
+   "ing": [
+    [
+     "Feta",
+     20,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Wholewheat couscous",
+     58,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Button mushrooms",
+     70,
+     "g",
+     "Produce"
+    ],
+    [
+     "Yellow bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Lemon juice",
+     1,
+     "tbsp",
+     "Produce"
+    ],
+    [
+     "Salt",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Mixed herbs",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Avocado",
+     0.25,
+     "",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Cook the couscous as per the packet (about 1 cup water).",
+    "Heat the oil in a pan over medium heat and sauté the chopped mushrooms and pepper. Add the lemon juice, herbs, salt and pepper and sauté lightly.",
+    "Spoon the couscous into a bowl and top with the mushrooms, sliced avocado and crumbled feta."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf32",
+   "n": "Lemony Zucchini Noodles with Hake",
+   "t": "ld",
+   "k": 419,
+   "c": 22,
+   "p": 37,
+   "f": 22,
+   "d": "f",
+   "ing": [
+    [
+     "Parmesan",
+     25,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Chilli flakes",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Cucumber",
+     50,
+     "g",
+     "Produce"
+    ],
+    [
+     "Garlic cloves",
+     2,
+     "",
+     "Produce"
+    ],
+    [
+     "Hake fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Lemon",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Spring onions",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Fresh parsley",
+     7.5,
+     "g",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Cherry tomatoes",
+     55,
+     "g",
+     "Produce"
+    ],
+    [
+     "Zucchini noodles",
+     330,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Heat the oil in a pan over medium heat. Add the crushed garlic, stir, then add the spring onion and cook until softened.",
+    "Add the zucchini noodles, season and sauté for 2 minutes. Move them to the side of the pan.",
+    "Pat the fish dry, season and cook until golden on both sides. Take out and plate.",
+    "Toss the noodles with the lemon zest, juice and chopped parsley and add to the plate.",
+    "Garnish with halved cherry tomatoes, sliced cucumber, chilli flakes and parmesan."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf33",
+   "n": "Not-So-Sloppy Joes",
+   "t": "ld",
+   "k": 442,
+   "c": 49,
+   "p": 32,
+   "f": 14,
+   "d": "d",
+   "ing": [
+    [
+     "Green bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Garlic cloves",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Extra-lean beef mince",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Dijon mustard",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Paprika",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Sweet potato",
+     150,
+     "g",
+     "Produce"
+    ],
+    [
+     "Mixed salad leaves",
+     20,
+     "g",
+     "Produce"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Low-sodium soy sauce",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Tomato puree",
+     1.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Rice vinegar",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Lay the thickly sliced sweet potato on a lined baking sheet, brush with half the oil and bake for 25 to 30 minutes, flipping halfway.",
+    "Heat the remaining oil in a pan over medium-high heat and sauté the diced onion and pepper until the onion starts to soften.",
+    "Add the mince and garlic, breaking up the meat, and cook until browned.",
+    "Add the tomato purée, 4 tbsp water, mustard, vinegar, soy sauce, paprika, salt and pepper. Stir and cook over medium heat for 10 minutes.",
+    "Assemble: a sweet potato slice, the meat mixture, then another slice. Serve with the salad leaves."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf34",
+   "n": "Warm Beef Wrap",
+   "t": "ld",
+   "k": 541,
+   "c": 46,
+   "p": 37,
+   "f": 24,
+   "d": "",
+   "ing": [
+    [
+     "Olive oil",
+     2,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Yellow bell pepper",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Cherry tomatoes",
+     150,
+     "g",
+     "Produce"
+    ],
+    [
+     "Lean beef steak strips",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Multigrain wrap",
+     1,
+     "",
+     "Bakery"
+    ],
+    [
+     "Low-fat cottage cheese",
+     30,
+     "g",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Heat the oil in a pan over medium heat.",
+    "Sauté the beef strips until done.",
+    "Add the sliced pepper and chopped tomatoes (about 10) and sauté for 3 minutes.",
+    "Warm the wrap in the microwave.",
+    "Spread the wrap with cottage cheese, add the beef, tomatoes and pepper, and fold."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf35",
+   "n": "Chickpea & Aubergine Curry",
+   "t": "ld",
+   "k": 574,
+   "c": 82,
+   "p": 15,
+   "f": 21,
+   "d": "vgfd",
+   "ing": [
+    [
+     "Aubergine",
+     80,
+     "g",
+     "Produce"
+    ],
+    [
+     "Chickpeas (tinned, drained)",
+     85,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Curry powder",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Mixed herbs",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Light coconut milk",
+     190,
+     "ml",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Brown rice",
+     48,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Chopped tomatoes",
+     180,
+     "g",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Heat the oil in a pot over medium heat.",
+    "Add the diced onion and aubergine and sauté for 5 minutes.",
+    "Stir in the curry powder, salt and pepper. Add the tomatoes, chickpeas and coconut milk and simmer for 5 to 10 minutes.",
+    "Meanwhile boil the rice in 1 cup (250 ml) water for 10 to 15 minutes until cooked. Drain.",
+    "Serve the curry over the rice."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf36",
+   "n": "Beef Kibbeh with Roasted Pumpkin Hummus",
+   "t": "ld",
+   "k": 491,
+   "c": 63,
+   "p": 38,
+   "f": 12,
+   "d": "d",
+   "ing": [
+    [
+     "Ground allspice",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Bulgur wheat",
+     14,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Chickpeas (tinned, drained)",
+     100,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Cinnamon",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Cucumber",
+     75,
+     "g",
+     "Produce"
+    ],
+    [
+     "Ground cumin",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Lemon",
+     0.13,
+     "",
+     "Produce"
+    ],
+    [
+     "Extra-lean beef mince",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Fresh mint",
+     1.5,
+     "g",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Red onion",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Pumpkin",
+     150,
+     "g",
+     "Produce"
+    ],
+    [
+     "Cherry tomatoes",
+     90,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 200 °C. Roast the pumpkin cubes on a lined tray with a drizzle of oil for 25 minutes, until tender.",
+    "Meanwhile, cover the bulgur with an equal amount of boiling water and soak for 10 minutes. Drain well.",
+    "Combine the bulgur, mince, grated onion, chopped mint, lemon zest, allspice, cinnamon and half the cumin. Shape into 6 ovals and brush with oil.",
+    "Cook in a non-stick pan over medium heat, turning, for 6 to 8 minutes until cooked through.",
+    "For the hummus, blend the chickpeas, 1 tsp water, lemon juice, half the pumpkin and the rest of the cumin until smooth. Season.",
+    "Mix the diced cucumber, halved tomatoes and the rest of the pumpkin.",
+    "Spread the hummus on a plate, top with the salad and kibbeh and garnish with mint."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf37",
+   "n": "Baked Butternut with Chicken Mince",
+   "t": "ld",
+   "k": 404,
+   "c": 33,
+   "p": 30,
+   "f": 19,
+   "d": "f",
+   "ing": [
+    [
+     "Butternut squash",
+     200,
+     "g",
+     "Produce"
+    ],
+    [
+     "Chicken mince",
+     100,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Dried oregano",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.5,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Tomato puree",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Feta",
+     20,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Walnuts",
+     7,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Rocket",
+     20,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Bake the halved butternut on a tray for 30 to 40 minutes until soft.",
+    "Heat the oil in a pan over medium heat and sauté the diced onion and mince until cooked. Stir in the tomato purée, salt and oregano and simmer for 5 minutes.",
+    "Top the butternut with the mince, crumbled feta and crushed walnuts. Garnish with rocket."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf38",
+   "n": "Dressed Chicken, Spinach & Red Cabbage Bowl",
+   "t": "ld",
+   "k": 449,
+   "c": 39,
+   "p": 38,
+   "f": 18,
+   "d": "d",
+   "ing": [
+    [
+     "Baby marrows",
+     2,
+     "",
+     "Produce"
+    ],
+    [
+     "Yellow bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Red cabbage",
+     35,
+     "g",
+     "Produce"
+    ],
+    [
+     "Carrots",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Smoked chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Ginger",
+     0.5,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Lemon juice",
+     1,
+     "tbsp",
+     "Produce"
+    ],
+    [
+     "Cashews",
+     18,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spring onions",
+     2,
+     "",
+     "Produce"
+    ],
+    [
+     "Sesame seeds",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Low-sodium soy sauce",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     30,
+     "g",
+     "Produce"
+    ],
+    [
+     "Apple cider vinegar",
+     3,
+     "tbsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 200 °C.",
+    "Roast the julienned pepper on a baking sheet for 10 to 15 minutes.",
+    "For the dressing, blend one carrot (roughly chopped) with the spring onion, ginger, vinegar, soy sauce, honey and oil (add 2 to 4 tbsp water if needed).",
+    "Toss the spinach, shredded cabbage and grated baby marrow in a bowl with the dressing.",
+    "Add the roasted pepper, sliced smoked chicken, the other carrot in ribbons, the lemon juice and toasted sesame seeds.",
+    "Sprinkle over the chopped cashews and serve."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf39",
+   "n": "Chicken “Burger”, Fries and Spinach",
+   "t": "ld",
+   "k": 515,
+   "c": 43,
+   "p": 32,
+   "f": 24,
+   "d": "fd",
+   "ing": [
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Olive oil",
+     1.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Paprika",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Sweet potato",
+     200,
+     "g",
+     "Produce"
+    ],
+    [
+     "Salt",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     60,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 200 °C.",
+    "Toss the sweet potato chips with ½ tbsp oil, the salt, pepper and paprika.",
+    "Spread on a baking sheet lined with parchment and bake for about 35 minutes.",
+    "Meanwhile, sauté the shredded spinach in ½ tbsp oil until done.",
+    "Cook the chicken in a pan with the last ½ tbsp oil until cooked through.",
+    "Arrange and serve straight away."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf40",
+   "n": "Mexican Salad",
+   "t": "ld",
+   "k": 489,
+   "c": 77,
+   "p": 22,
+   "f": 15,
+   "d": "vgfd",
+   "ing": [
+    [
+     "Black beans (tinned, drained)",
+     210,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Ground coriander",
+     1,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Sweetcorn",
+     165,
+     "g",
+     "Frozen"
+    ],
+    [
+     "Rocket",
+     20,
+     "g",
+     "Produce"
+    ],
+    [
+     "Lemon juice",
+     1,
+     "tbsp",
+     "Produce"
+    ],
+    [
+     "Avocado",
+     0.33,
+     "",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Heat the black beans with the olive oil and coriander in a large pot.",
+    "Take off the heat and allow to cool.",
+    "Mix the beans with the steamed sweetcorn, rocket and lemon juice.",
+    "Top with the sliced avocado and serve."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf41",
+   "n": "Pumpkin Balance Bowl",
+   "t": "ld",
+   "k": 553,
+   "c": 82,
+   "p": 20,
+   "f": 20,
+   "d": "v",
+   "ing": [
+    [
+     "Broccoli florets",
+     45,
+     "g",
+     "Produce"
+    ],
+    [
+     "Bulgur wheat",
+     35,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Feta",
+     30,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Chickpeas (tinned, drained)",
+     63,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Dijon mustard",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Pumpkin",
+     250,
+     "g",
+     "Produce"
+    ],
+    [
+     "Rocket",
+     20,
+     "g",
+     "Produce"
+    ],
+    [
+     "Pumpkin seeds",
+     1,
+     "tbsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Boil the bulgur for 15 to 20 minutes until cooked. Drain.",
+    "Preheat the oven to 180 °C.",
+    "Roast the pumpkin and broccoli on a tray, drizzled with the oil, for 30 minutes.",
+    "Put the bulgur, chickpeas, feta and rocket in a bowl and add the broccoli and pumpkin.",
+    "Mix the mustard and honey, drizzle over and sprinkle with the pumpkin seeds."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf42",
+   "n": "Healthy Fish & Marrow Chips",
+   "t": "ld",
+   "k": 464,
+   "c": 50,
+   "p": 33,
+   "f": 17,
+   "d": "d",
+   "ing": [
+    [
+     "Carrots",
+     3.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Baby marrows",
+     5,
+     "",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     2,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Wholemeal flour",
+     12,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Mixed herbs",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Mixed seeds",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "White fish fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Arrange the carrot and baby marrow chips on a lined baking tray.",
+    "Coat with 2 tsp oil and 2 tbsp flour, sprinkle with ½ tsp salt and roast for 25 minutes.",
+    "For the crust, mix 1 tsp oil with a pinch of salt, the herbs and the finely chopped seeds.",
+    "Drizzle the last 1 tsp oil over the fish, sprinkle with the rest of the salt and coat with the herb-seed crust.",
+    "Add to the veg tray (after the veg has had 15 minutes) and bake for another 20 minutes, until the fish is cooked through."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf43",
+   "n": "Beef & Green Bean Salad",
+   "t": "ld",
+   "k": 434,
+   "c": 46,
+   "p": 35,
+   "f": 15,
+   "d": "fd",
+   "ing": [
+    [
+     "Buckwheat",
+     43,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Lemon juice",
+     2,
+     "tbsp",
+     "Produce"
+    ],
+    [
+     "Garlic cloves",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Dijon mustard",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Fresh basil",
+     5,
+     "g",
+     "Produce"
+    ],
+    [
+     "Turmeric",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     15,
+     "g",
+     "Produce"
+    ],
+    [
+     "Green beans",
+     100,
+     "g",
+     "Produce"
+    ],
+    [
+     "White onion",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Lean beef steak strips",
+     120,
+     "g",
+     "Meat & fish"
+    ]
+   ],
+   "st": [
+    "Cook the buckwheat as per the packet.",
+    "For the dressing, blend or whisk the oil, 3 tbsp lemon juice, half the garlic, the mustard, chopped basil, turmeric and pepper.",
+    "Put the spinach in a large bowl and pour over half the dressing.",
+    "Add the buckwheat, cooked beans, diced onion and the rest of the dressing and toss.",
+    "Dry-fry the beef strips with 1 tbsp lemon juice and the rest of the garlic.",
+    "Toss again before serving, topped with the beef."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf44",
+   "n": "Roasted Aubergine Laksa",
+   "t": "ld",
+   "k": 442,
+   "c": 65,
+   "p": 9,
+   "f": 18,
+   "d": "vgfd",
+   "ing": [
+    [
+     "Aubergine",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Mild curry paste",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Red wine vinegar",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Ginger",
+     1,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Light coconut milk",
+     125,
+     "ml",
+     "Pantry"
+    ],
+    [
+     "Vegetable stock",
+     250,
+     "ml",
+     "Pantry"
+    ],
+    [
+     "Rice noodles",
+     40,
+     "g",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Slice the aubergines into 2 cm rounds.",
+    "Mix half the oil with the vinegar, half the curry paste and a pinch of salt and pepper. Brush over both sides of the aubergine and roast in a single layer for 40 minutes.",
+    "Heat the rest of the oil in a pan on high. Add the rest of the curry paste, the sliced onion and ginger and stir for 2 minutes, then pour in the coconut milk and stock and bring to the boil.",
+    "Meanwhile cook the noodles according to the packet, drain and add to bowls. Season the soup and ladle it over.",
+    "Top with the roasted aubergine."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf45",
+   "n": "Harissa Chicken Skewers with Aromatic Rice",
+   "t": "ld",
+   "k": 493,
+   "c": 59,
+   "p": 34,
+   "f": 14,
+   "d": "f",
+   "ing": [
+    [
+     "Yellow bell pepper",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Carrots",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Harissa paste",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Lemon",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Fresh mint",
+     10,
+     "g",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Red onion",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Brown rice",
+     50,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Cumin seeds",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     1,
+     "tbsp",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Toast the cumin seeds in the oil in a pan over medium heat for a few minutes. Add the grated carrot and cook until tender. Cook the rice as per the packet and mix with the carrots.",
+    "Stir the cubed chicken, pepper wedges and onion wedges with the harissa (and any spices you like).",
+    "Thread onto skewers and grill or braai for 2 to 3 minutes each side, until the chicken is cooked.",
+    "For the dressing, mix the yoghurt, chopped mint, juice of half the lemon and seasoning.",
+    "Serve the skewers with the rice, drizzle with the dressing and add the other lemon half in wedges."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf46",
+   "n": "Lemon-Baked Fish & Baby Potatoes",
+   "t": "ld",
+   "k": 456,
+   "c": 61,
+   "p": 31,
+   "f": 12,
+   "d": "fd",
+   "ing": [
+    [
+     "White fish fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Lemon",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Garlic cloves",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Dried parsley",
+     0.5,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     0.75,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Baby potatoes",
+     240,
+     "g",
+     "Produce"
+    ],
+    [
+     "Broccoli florets",
+     135,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Place the fish on foil on a baking tray and layer with the lemon slices. Pour over the honey, crushed garlic, parsley and oil and close the foil.",
+    "Bake for 25 minutes.",
+    "Boil or steam the baby potatoes (about 12).",
+    "Bake or steam the broccoli.",
+    "Serve together and season to taste."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf47",
+   "n": "Chicken Fenugreek Curry",
+   "t": "ld",
+   "k": 584,
+   "c": 59,
+   "p": 43,
+   "f": 20,
+   "d": "fd",
+   "ing": [
+    [
+     "Chicken breast",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Chickpeas (tinned, drained)",
+     208,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Curry powder",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Light coconut milk",
+     63,
+     "ml",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Fenugreek seeds",
+     0.5,
+     "tsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Heat the oil in a pot over medium heat and sauté the chicken and diced onion until cooked. Add the curry powder and fenugreek seeds and stir in the coconut milk. Season and simmer for 10 minutes.",
+    "Add the chickpeas and simmer for 5 more minutes. Season and serve hot."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf48",
+   "n": "Thai Sweet Potato Soup",
+   "t": "ld",
+   "k": 380,
+   "c": 57,
+   "p": 10,
+   "f": 14,
+   "d": "vf",
+   "ing": [
+    [
+     "Dried basil",
+     0.5,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Carrots",
+     2,
+     "",
+     "Produce"
+    ],
+    [
+     "Red curry paste",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat milk",
+     125,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Olive oil",
+     2,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Sweet potato",
+     135,
+     "g",
+     "Produce"
+    ],
+    [
+     "Salt",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Vegetable stock",
+     250,
+     "ml",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Heat the oil in a pot. Add the diced sweet potato, chopped carrot and onion and sauté until slightly softened.",
+    "Stir in the curry paste, stock and milk. Season with salt, pepper and basil. Boil for 20 minutes, until the potato is soft.",
+    "Blend until smooth and serve hot."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf49",
+   "n": "Chickpea and Bulgur Wheat Salad",
+   "t": "ld",
+   "k": 527,
+   "c": 79,
+   "p": 21,
+   "f": 16,
+   "d": "v",
+   "ing": [
+    [
+     "Bulgur wheat",
+     35,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Feta",
+     30,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Carrots",
+     130,
+     "g",
+     "Produce"
+    ],
+    [
+     "Rocket",
+     20,
+     "g",
+     "Produce"
+    ],
+    [
+     "Balsamic vinegar",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Chickpeas (tinned, drained)",
+     165,
+     "g",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Cook the bulgur as per the packet, then let it cool slightly in a bowl.",
+    "Add the chopped carrot and rocket to a salad bowl, mix in the bulgur and dress with the vinegar and oil.",
+    "Add the drained chickpeas, crumble over the feta and serve."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf50",
+   "n": "Fish with Lemon Butter",
+   "t": "ld",
+   "k": 559,
+   "c": 62,
+   "p": 35,
+   "f": 21,
+   "d": "f",
+   "ing": [
+    [
+     "Mixed roasting vegetables",
+     260,
+     "g",
+     "Frozen"
+    ],
+    [
+     "Potatoes",
+     125,
+     "g",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     0.5,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Dried basil",
+     0.5,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Unsalted butter",
+     14,
+     "g",
+     "Dairy"
+    ],
+    [
+     "Lemon",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Salt",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Black pepper",
+     1,
+     "pinch",
+     "Pantry"
+    ],
+    [
+     "Mixed herbs",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "White fish fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Low-fat cottage cheese",
+     15,
+     "g",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Put the roasting vegetables and chopped, blanched potatoes on a baking tray, drizzle with oil, season with basil and bake for 30 to 40 minutes.",
+    "Mix the butter, lemon juice, salt, pepper and herbs and rub onto the fish.",
+    "Fry the fish in a heavy pan over medium heat for 4 minutes each side, until cooked through.",
+    "Serve with the vegetables, potatoes and a dollop of cottage cheese."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf51",
+   "n": "Falafel Wraps",
+   "t": "ld",
+   "k": 513,
+   "c": 67,
+   "p": 15,
+   "f": 23,
+   "d": "vgd",
+   "ing": [
+    [
+     "Chickpeas (tinned, drained)",
+     83,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Dried parsley",
+     0.5,
+     "tsp",
+     "Produce"
+    ],
+    [
+     "Wholemeal flour",
+     8,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Garlic cloves",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Lemon juice",
+     1,
+     "tbsp",
+     "Produce"
+    ],
+    [
+     "Paprika",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Ground cumin",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Avocado",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Spinach",
+     30,
+     "g",
+     "Produce"
+    ],
+    [
+     "Multigrain wrap",
+     1,
+     "",
+     "Bakery"
+    ]
+   ],
+   "st": [
+    "Blend the chickpeas, parsley, flour, garlic, lemon juice, paprika and cumin into a dough you can shape without it sticking (add a little more flour if needed).",
+    "Roll into balls or flattened discs.",
+    "Heat the oil in a non-stick pan over medium heat and cook the falafels until golden on all sides.",
+    "Spread the mashed avocado on the warmed wraps, add the spinach and falafels and fold up."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf52",
+   "n": "Smokey Fish & Beans",
+   "t": "ld",
+   "k": 403,
+   "c": 42,
+   "p": 38,
+   "f": 10,
+   "d": "fd",
+   "ing": [
+    [
+     "Low-fat hummus",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Chilli flakes",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Sesame seeds",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Lemon juice",
+     1,
+     "tbsp",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Paprika",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     30,
+     "g",
+     "Produce"
+    ],
+    [
+     "White fish fillets",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Butter beans (tinned, drained)",
+     170,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Green beans",
+     83,
+     "g",
+     "Produce"
+    ],
+    [
+     "White onion",
+     0.5,
+     "",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Heat half the oil in a pan over medium heat. Sauté the diced onion until soft, add the beans and sauté for 2 more minutes. Transfer to a bowl.",
+    "Fry the fish in the rest of the oil, seasoned with the paprika and chilli flakes. Drizzle with the lemon juice and sesame seeds.",
+    "Wilt the spinach in a colander by pouring boiling water over it.",
+    "Put the spinach on the beans, top with the fish and serve the hummus on the side."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf53",
+   "n": "Warm Beef Bowl",
+   "t": "ld",
+   "k": 491,
+   "c": 35,
+   "p": 31,
+   "f": 28,
+   "d": "fd",
+   "ing": [
+    [
+     "Avocado",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Lean beef steak strips",
+     120,
+     "g",
+     "Meat & fish"
+    ],
+    [
+     "Butternut squash",
+     200,
+     "g",
+     "Produce"
+    ],
+    [
+     "Mixed herbs",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Kale",
+     20,
+     "g",
+     "Produce"
+    ],
+    [
+     "Olive oil",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "White onion",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Black pepper",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Salt",
+     0.25,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Cherry tomatoes",
+     80,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Preheat the oven to 180 °C.",
+    "Season the butternut cubes with salt, pepper and herbs on a baking tray, drizzle with half the oil and bake for 30 minutes.",
+    "Heat the rest of the oil in a wok or large pan over medium-high heat and sauté the onion and beef strips until browned.",
+    "Put the beef and onion in bowls with the butternut, halved cherry tomatoes and kale.",
+    "Top with sliced avocado."
+   ],
+   "s": "Recipes.pdf",
+   "nt": "Makes 2 servings: dinner tonight and lunch tomorrow. Ingredient amounts are per serving."
+  },
+  {
+   "id": "scpdf54",
+   "n": "Green Smoothie Bowl",
+   "t": "bs",
+   "k": 314,
+   "c": 36,
+   "p": 23,
+   "f": 11,
+   "d": "vf",
+   "ing": [
+    [
+     "Avocado",
+     0.25,
+     "",
+     "Produce"
+    ],
+    [
+     "Baby marrows",
+     2,
+     "",
+     "Produce"
+    ],
+    [
+     "Banana",
+     0.5,
+     "",
+     "Produce"
+    ],
+    [
+     "Blueberries",
+     38,
+     "g",
+     "Produce"
+    ],
+    [
+     "Fresh mint",
+     10,
+     "g",
+     "Produce"
+    ],
+    [
+     "Whey protein powder",
+     20,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     30,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Blend everything with 1 cup (250 ml) water and 1 cup ice until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf55",
+   "n": "Banana Peanut Butter Smoothie",
+   "t": "bs",
+   "k": 291,
+   "c": 38,
+   "p": 11,
+   "f": 12,
+   "d": "vf",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Low-fat milk",
+     125,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Peanut butter",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     45,
+     "g",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Blend everything with 2 ice cubes and 2 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf56",
+   "n": "Pineapple Green Smoothie",
+   "t": "bs",
+   "k": 346,
+   "c": 65,
+   "p": 8,
+   "f": 10,
+   "d": "vf",
+   "ing": [
+    [
+     "Green apple",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Kale",
+     40,
+     "g",
+     "Produce"
+    ],
+    [
+     "Pineapple",
+     165,
+     "g",
+     "Produce"
+    ],
+    [
+     "Chia seeds",
+     2,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     2,
+     "tbsp",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Blend everything with 3 ice cubes and 4 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf57",
+   "n": "Banana Boost Smoothie",
+   "t": "bs",
+   "k": 280,
+   "c": 57,
+   "p": 8,
+   "f": 4,
+   "d": "v",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Cinnamon",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat milk",
+     85,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Rolled oats",
+     27,
+     "g",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Blend everything with 2 ice cubes and 2 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf58",
+   "n": "Cinnamon Bun Smoothie",
+   "t": "bs",
+   "k": 304,
+   "c": 56,
+   "p": 11,
+   "f": 6,
+   "d": "v",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Cinnamon",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat milk",
+     190,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Rolled oats",
+     20,
+     "g",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Blend everything until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf59",
+   "n": "Berry Green Smoothie",
+   "t": "bs",
+   "k": 310,
+   "c": 64,
+   "p": 7,
+   "f": 6,
+   "d": "vf",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Blueberries",
+     110,
+     "g",
+     "Produce"
+    ],
+    [
+     "Honey",
+     2,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     60,
+     "g",
+     "Produce"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     45,
+     "g",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Blend everything with 2 ice cubes and 4 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf60",
+   "n": "Creamy Strawberry Smoothie",
+   "t": "bs",
+   "k": 313,
+   "c": 49,
+   "p": 12,
+   "f": 10,
+   "d": "vf",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Low-fat milk",
+     125,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Strawberries",
+     75,
+     "g",
+     "Produce"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     100,
+     "g",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Blend everything with 2 ice cubes and 4 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf61",
+   "n": "Mint Chocolate Chip Smoothie",
+   "t": "bs",
+   "k": 302,
+   "c": 43,
+   "p": 11,
+   "f": 12,
+   "d": "vf",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Low-fat milk",
+     190,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Fresh mint",
+     10,
+     "g",
+     "Produce"
+    ],
+    [
+     "Baby spinach",
+     30,
+     "g",
+     "Produce"
+    ],
+    [
+     "Cacao nibs",
+     2,
+     "tbsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Blend everything until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf62",
+   "n": "Apple Pie Smoothie",
+   "t": "bs",
+   "k": 315,
+   "c": 48,
+   "p": 12,
+   "f": 11,
+   "d": "vf",
+   "ing": [
+    [
+     "Almonds",
+     7,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Green apple",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Cinnamon",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Low-fat milk",
+     250,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Vanilla essence",
+     0.5,
+     "tsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Peel and chop the apple, then blend everything (about 6 almonds) until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf63",
+   "n": "Banana Smoothie Bowl",
+   "t": "bs",
+   "k": 313,
+   "c": 63,
+   "p": 8,
+   "f": 5,
+   "d": "v",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Mixed berries",
+     110,
+     "g",
+     "Frozen"
+    ],
+    [
+     "Low-fat milk",
+     60,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Rolled oats",
+     27,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tsp",
+     "Pantry"
+    ]
+   ],
+   "st": [
+    "Blend everything with 2 ice cubes and 2 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf64",
+   "n": "Kiwi & Mint Smoothie",
+   "t": "bs",
+   "k": 336,
+   "c": 70,
+   "p": 9,
+   "f": 5,
+   "d": "vf",
+   "ing": [
+    [
+     "Honey",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Kiwi fruit",
+     2,
+     "",
+     "Produce"
+    ],
+    [
+     "Low-fat milk",
+     190,
+     "ml",
+     "Dairy"
+    ],
+    [
+     "Fresh mint",
+     3,
+     "g",
+     "Produce"
+    ],
+    [
+     "Pineapple",
+     165,
+     "g",
+     "Produce"
+    ]
+   ],
+   "st": [
+    "Blend everything with 3 ice cubes and 4 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf65",
+   "n": "Breakfast On-the-Go Smoothie",
+   "t": "bs",
+   "k": 287,
+   "c": 52,
+   "p": 9,
+   "f": 6,
+   "d": "v",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Cinnamon",
+     0.5,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Rolled oats",
+     27,
+     "g",
+     "Pantry"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     125,
+     "g",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Blend everything with 3 ice cubes and 4 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  },
+  {
+   "id": "scpdf66",
+   "n": "Purple Paradise Smoothie",
+   "t": "bs",
+   "k": 289,
+   "c": 58,
+   "p": 7,
+   "f": 6,
+   "d": "vf",
+   "ing": [
+    [
+     "Banana",
+     1,
+     "",
+     "Produce"
+    ],
+    [
+     "Blueberries",
+     110,
+     "g",
+     "Produce"
+    ],
+    [
+     "Honey",
+     1,
+     "tsp",
+     "Pantry"
+    ],
+    [
+     "Chia seeds",
+     1,
+     "tbsp",
+     "Pantry"
+    ],
+    [
+     "Spinach",
+     60,
+     "g",
+     "Produce"
+    ],
+    [
+     "Low-fat plain yoghurt",
+     45,
+     "g",
+     "Dairy"
+    ]
+   ],
+   "st": [
+    "Blend everything with 2 ice cubes and 4 tbsp water until creamy."
+   ],
+   "s": "Recipes.pdf"
+  }
+ ]
+}
