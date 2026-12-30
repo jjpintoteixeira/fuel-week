@@ -82,6 +82,13 @@ function setFixed(k,part,id){
  sv();draw();
 }
 
+// Re-pick day i after its target changes. Meals the user chose or resized themselves (m:1) and run fuel stay;
+// the planner's own picks are chosen again for the new target.
+function repick(i){
+ const fresh=genPlan(W,avail())[i],day=W.plan[i];
+ SLOTS.forEach(([k])=>{if(k==='f'||(day[k]&&day[k].m))return;if(fresh[k])day[k]=fresh[k];else delete day[k]});
+}
+
 // ---- grocery
 let groceryText='';
 function drawShop(){
@@ -387,7 +394,7 @@ document.addEventListener('click',e=>{
  const t=e.target;
  const tab=t.closest('[data-t]');if(tab){document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b===tab));TABS.forEach(x=>$('#'+x).classList.toggle('hidden',x!==tab.dataset.t));return}
  const st=t.closest('[data-star]');if(st){e.stopPropagation();const id=st.dataset.star;S.saved=S.saved.includes(id)?S.saved.filter(x=>x!==id):S.saved.concat(id);sv();drawLib();if($('#dlg').open)openRecipe(id);return}
- const svb=t.closest('[data-sv]');if(svb){const[i,k,d]=svb.dataset.sv.split('|');const e2=W.plan[i][k];e2.sv=Math.min(8,Math.max(.5,e2.sv+ +d));sv();draw();return}
+ const svb=t.closest('[data-sv]');if(svb){const[i,k,d]=svb.dataset.sv.split('|');const e2=W.plan[i][k];e2.sv=Math.min(8,Math.max(.5,e2.sv+ +d));e2.m=1;sv();draw();return}
  const o=t.closest('[data-open]');if(o){openRecipe(o.dataset.open);return}
  const f=t.closest('[data-f]');if(f){S.fil=f.dataset.f;sv();drawLib();return}
  const dd=t.closest('[data-d]');if(dd){const k=dd.dataset.d;S.diet=S.diet.includes(k)?S.diet.filter(x=>x!==k):S.diet.concat(k);if(k==='g'&&S.diet.includes('g')&&!S.diet.includes('v'))S.diet.push('v');sv();genBoth();return}
@@ -429,9 +436,9 @@ document.addEventListener('change',e=>{
  if(t.dataset.pf){S[t.dataset.pf]=t.dataset.num?(+t.value||0):t.value;S.pset=1;sv();draw();return}
  if(t.dataset.du!==undefined){W.durs[+t.dataset.du]=+t.value||0;sv();draw();return}
  if(t.dataset.fx!==undefined){const[k,part]=t.dataset.fx.split('|');setFixed(k,part,t.value);return}
- if(t.dataset.str!==undefined){const i=+t.dataset.str;W.str=DAYS.map((_,j)=>j===i?t.checked:isStr(W,j));W.plan[i]=genPlan(W,avail())[i];sv();draw();return}
+ if(t.dataset.str!==undefined){const i=+t.dataset.str;W.str=DAYS.map((_,j)=>j===i?t.checked:isStr(W,j));repick(i);sv();draw();return}
  if(t.dataset.dt!==undefined){W.types[+t.dataset.dt]=t.value;sv();draw();return}
- if(t.dataset.sl){const[i,k]=t.dataset.sl.split('|');if(t.value){const r=rec(t.value),fr=SLOTS.find(s=>s[0]===k)[2];W.plan[i][k]={id:t.value,sv:k==='f'||!(r.k>0)?1:servingsFor(tgtW(+i).k*fr,r.k)}}else delete W.plan[i][k];sv();draw();return}
+ if(t.dataset.sl){const[i,k]=t.dataset.sl.split('|');if(t.value){const r=rec(t.value),fr=SLOTS.find(s=>s[0]===k)[2];W.plan[i][k]={id:t.value,sv:k==='f'||!(r.k>0)?1:servingsFor(tgtW(+i).k*fr,r.k),m:1}}else delete W.plan[i][k];sv();draw();return}
  if(t.dataset.ck!==undefined){W.checked[t.dataset.ck]=t.checked;sv();drawShop()}
 });
 // Dialogs with fields to fill in (recipe form, Runna review, restore) close only with their own buttons, so a stray tap outside or the back gesture does not lose what was typed.
