@@ -76,11 +76,12 @@ function drawShop(){
 let stopFlag=false;
 function card(r){const saved=S.saved.includes(r.id);return`<div class="card rc" data-open="${r.id}"><div style="display:flex;justify-content:space-between;align-items:start"><span class="mac">${mt(r)}${r.id.startsWith('c')?' · yours':r.id.startsWith('s')?' · shared':''}${fl(r)?' · '+[...fl(r)].map(x=>DL[x]).join(', '):''}</span><button class="star" data-star="${r.id}" aria-label="${saved?'Remove from':'Save to'} library" aria-pressed="${saved}">${saved?'★':'☆'}</button></div><h3>${esc(r.n)}</h3><span class="mac">${macT(r)}</span>${mbar(r)}</div>`}
 function drawLib(){
- const f=[['all','All'],['saved','Saved'],['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks'],['f','Run fuel']];
+ const f=[['all','All'],['saved','Saved'],...(SHARED.length?[['shared',`Shared (${SHARED.length})`]]:[]),['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks'],['f','Run fuel']];
+ if(S.fil==='shared'&&!SHARED.length)S.fil='all';
  $('#lf').innerHTML=f.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${S.fil===k}">${l}</button>`).join('');
  const no=S.custom.filter(r=>!(r.k>0)),names=[...new Set(no.flatMap(r=>r.miss||[]))];
  $('#cst').innerHTML=no.length?`${no.length} of your recipes ${no.length>1?'have':'has'} no nutrition yet.${names.length?` Not in the nutrition table: <b>${names.map(esc).join(', ')}</b>.`:''} Edit a recipe to type its nutrition yourself${names.length?', or ask Claude to add '+(names.length>1?'these foods':'this food')+' to the table':''}.`:'';
- let list=all().filter(ok);if(S.fil==='saved')list=list.filter(r=>S.saved.includes(r.id));else if(S.fil!=='all')list=list.filter(r=>r.t.includes(S.fil));
+ let list=all().filter(ok);if(S.fil==='saved')list=list.filter(r=>S.saved.includes(r.id));else if(S.fil==='shared')list=list.filter(r=>SHARED.includes(r));else if(S.fil!=='all')list=list.filter(r=>r.t.includes(S.fil));
  $('#rg').innerHTML=list.length?list.map(card).join(''):'<p class="note">Nothing saved yet. Tap the star on any recipe to keep it here.</p>';
 }
 function openRecipe(id){
