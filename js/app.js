@@ -408,7 +408,10 @@ document.addEventListener('change',e=>{
  if(t.dataset.sl){const[i,k]=t.dataset.sl.split('|');if(t.value){const r=rec(t.value),fr=SLOTS.find(s=>s[0]===k)[2];S.plan[i][k]={id:t.value,sv:k==='f'||!(r.k>0)?1:servingsFor(tgt(+i).k*fr,r.k)}}else delete S.plan[i][k];sv();draw();return}
  if(t.dataset.ck!==undefined){S.checked[t.dataset.ck]=t.checked;sv();drawShop()}
 });
-$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+// Dialogs with fields to fill in (recipe form, Runna review, restore) close only with their own buttons, so a stray tap outside or the back gesture does not lose what was typed.
+const hasForm=()=>!!$('#dlg').querySelector('textarea:not([readonly]),input[type=text],input[type=number],select');
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg')&&!hasForm())$('#dlg').close()});
+$('#dlg').addEventListener('cancel',e=>{if(hasForm())e.preventDefault()});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='ci')updateNut();if(t.dataset&&t.dataset.nut!==undefined&&!nutManual){nutManual=true;updateNut()}if(t.dataset&&t.dataset.wm!==undefined)delete t.dataset.est;if(t.id==='wpace')repace();if(t.id==='rq')drawLib()});
 
 // ---- start
